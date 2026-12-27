@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pushti height marks site</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Home page for a financial services firm, built around the pencil height marks parents make on a door frame. One side of the frame carries a child’s height each birthday, the other what a monthly SIP has become. Visitors press for the next birthday, drag the book or slide a wooden ruler, then draw their own wall in a calculator. Pista green wall, violet door, marigold toran, orange pencil.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@600;700&family=Kalam:wght@400;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#bcdcab;--wall2:#a9cf97;--ink:#2a1552;--door:#46258a;--deep:#2a1552;--paint:#fdfcf7;--orange:#f0501e;--rust:#a83208;--lead:#4a4852;--wood:#f4c657;
+--hand:Kalam,"Segoe Print","Comic Sans MS",cursive;--head:"Hepta Slab",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--deep)}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.55 Mukta,"Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(31px,4vw,52px)}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--door)}.btn:active{transform:translateY(1px)}
+.btn.o{background:var(--orange);color:#1d0d3c}.btn.o:hover{background:#ff6d3d}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
+
+/* First screen: a wall, a door, a floor */
+.home{position:relative;height:100svh;min-height:690px;max-height:1020px;overflow:hidden;display:grid;grid-template-rows:auto 1fr 104px;background:linear-gradient(100deg,#c9e5ba,var(--wall) 45%,var(--wall2))}
+#sun{pointer-events:none;transition:transform 1s cubic-bezier(.3,.7,.3,1)}
+header{position:relative;z-index:5;padding:20px max(5vw,20px) 0}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header svg{display:block;height:50px;width:auto;color:var(--ink)}
+nav{display:flex;align-items:center;gap:30px}
+nav a:not(.btn){text-decoration:none;font-weight:500;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline}
+nav .btn{min-height:46px;padding:6px 20px}
+.room{position:relative;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);padding:0 20px;min-height:0}
+@media(min-width:1380px){.room{padding:0}}
+.words{align-self:center;position:relative;z-index:3;padding-bottom:16px}
+.words h1{font-size:min(4.7vw,9vh,66px)}
+.words h2{font-size:min(3.7vw,7vh,50px)}
+.words p{max-width:27em;margin-top:18px}
+.words .when{font:700 25px/1.2 var(--hand);color:var(--rust);margin:0 0 10px}
+.words .small{font-size:15px;margin-top:16px;max-width:31em}
+.words.new>*{animation:come .45s both}.words.new>:nth-child(2){animation-delay:.08s}.words.new>:nth-child(n+3){animation-delay:.16s}
+@keyframes come{from{opacity:0;transform:translateY(10px)}}
+dl{margin-top:20px;max-width:430px;border-top:2px solid}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #2a155255}
+dd{font-weight:700;text-align:right}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stage{position:relative}
+#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.hand{font-family:var(--hand)}
+.mk path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s ease-out}
+.mk.on path{stroke-dashoffset:0}
+.mk text{opacity:0;transition:opacity .3s}.mk.on.lab text{opacity:1}
+.slide{transition:transform .42s cubic-bezier(.3,.8,.4,1)}.drag .slide{transition-duration:.08s}
+#book{cursor:grab;touch-action:none}.drag #book{cursor:grabbing}
+.floor{position:relative;z-index:4;background:var(--deep);border-top:12px solid var(--paint);padding:0 max(5vw,20px)}
+.floor .in{height:100%;display:flex;align-items:center;gap:26px}
+.floor .btn{flex:none;width:176px}
+.ruler{position:relative;flex:1;height:54px;border-radius:3px;background:linear-gradient(#ffdc82,var(--wood) 60%,#dca63a);color:#3b2406}
+.ruler i{position:absolute;top:0;width:1.5px;height:11px;background:currentColor;margin-left:-.75px}.ruler i.l{height:18px}
+.ruler b{position:absolute;bottom:3px;transform:translateX(-50%);font-size:14px;line-height:1.3}
+.ruler input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:66px;border:3px solid var(--orange);border-radius:5px;background:#f0501e2e}
+.ruler input::-moz-range-thumb{width:22px;height:60px;border:3px solid var(--orange);border-radius:5px;background:#f0501e2e}
+.age{color:#fff;flex:none;font:700 21px/1 var(--hand);width:74px}
+
+/* Two kinds of growing, shaded in pencil */
+.grow{background:var(--paint)}
+.grow .top{display:grid;grid-template-columns:3fr 2fr;gap:24px 60px;align-items:end}
+.bars{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(3px,.7vw,10px);margin-top:44px}
+.bars div{display:grid;grid-template-rows:200px 34px 200px}
+.bars span{position:relative;align-self:end;display:block;background:repeating-linear-gradient(118deg,#4a4852 0 2px,#4a485266 2px 4px)}
+.bars span+b+span{align-self:start;background:repeating-linear-gradient(118deg,var(--orange) 0 2px,#f0501e77 2px 4px)}
+.bars b{align-self:center;text-align:center;font:700 17px/1 var(--hand)}
+.bars em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 21px/1 var(--hand);bottom:calc(100% + 8px)}
+.bars span+b+span em{bottom:auto;top:calc(100% + 8px);color:var(--rust)}
+.bars div:first-child em{left:0;transform:none}.bars div:last-child em{left:auto;right:0;transform:none}
+.ends{display:flex;justify-content:space-between;gap:20px;font-weight:500}
+.fact{margin-top:64px;max-width:22em;font-size:clamp(21px,2.3vw,29px);line-height:1.4}
+
+/* What keeps the marks going */
+.keep{background:var(--wall)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);margin-top:52px}
+.three svg{display:block;width:100%;height:auto}
+.three h3{font:700 28px/1.2 var(--head);letter-spacing:-.01em;margin:24px 0 8px}
+.three p+p{margin-top:12px;font-weight:700}
+
+/* Your wall */
+.yours{background:var(--door);color:#fff}
+.yours .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.yours .lead{margin-top:16px;max-width:30em}
+.f{margin-top:24px}.f label{display:flex;justify-content:space-between;gap:16px;font-weight:500}
+.f output{font:700 23px/1.2 var(--hand);color:var(--wood)}
+.f input[type=text]{width:100%;height:52px;margin-top:6px;padding:4px 14px;border:0;border-radius:4px;background:var(--paint);color:var(--ink);font:700 23px/1 var(--hand)}
+.f input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--orange);cursor:pointer}
+.sum{margin-top:26px;padding-top:22px;border-top:2px solid #ffffff66}
+.sum strong{display:block;font:700 clamp(38px,4.6vw,58px)/1.1 var(--head);color:var(--wood);margin:4px 0 8px}
+.sum .note{font-size:15px;margin-top:12px}
+#mine{display:block;width:100%;height:640px}
+.new2{background:var(--wall2)}
+.new2 .in{display:grid;grid-template-columns:3fr 2fr;gap:44px 72px;align-items:start}
+.today{position:relative;display:block;margin-top:34px;font:400 clamp(20px,2.2vw,27px)/1.45 var(--hand);border-bottom:3px solid var(--orange);padding-bottom:12px;overflow-wrap:anywhere}
+.date{display:block;text-align:right;font:700 20px/1 var(--hand);color:var(--ink);margin:12px 0 22px}
+.call{display:flex;flex-direction:column;margin-bottom:18px}.call a{font:700 26px/1.5 var(--head);text-decoration:none}.call a:hover{text-decoration:underline}
+.at{margin-top:10px}.at a{display:inline-flex;align-items:center;min-height:44px}
+footer{background:var(--deep);color:#fff;border-top:16px solid var(--paint);padding:48px max(5vw,20px) 56px;font-size:15px}
+footer .in{display:grid;grid-template-columns:auto 1fr;gap:28px 72px;align-items:start}
+footer svg{height:58px;width:auto}footer p+p{margin-top:10px}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ nav a:not(.btn){display:none}header{padding-top:14px}header svg{height:44px}nav .btn{min-height:44px;padding:6px 16px;font-size:16px}
+ .home{height:auto;max-height:none;min-height:100svh;grid-template-rows:auto auto auto 1fr}
+ .room{display:contents}
+ .stage{order:1;height:clamp(280px,41svh,460px);margin:8px 14px 0}
+ header{order:0}.floor{order:2;height:78px;border-top-width:9px;padding:0 14px}
+ .words{order:3;align-self:start;background:var(--wall);padding:22px 20px 30px}
+ .words h1{font-size:clamp(34px,9.4vw,52px)}.words h2{font-size:clamp(29px,7.8vw,44px)}.words p{margin-top:12px}
+ .words .when{font-size:22px}
+ .floor .in{gap:12px}.floor .btn{width:134px;padding:6px 8px;font-size:16px}.age{display:none}
+ .grow .top,.yours .in,.new2 .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ .bars div{grid-template-rows:140px 30px 140px}.bars b{font-size:14px}.bars div:first-child span+b+span em{top:calc(100% + 30px)}
+ .three{grid-template-columns:minmax(0,1fr);gap:48px}
+ #mine{height:540px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1281 258"><g fill="currentColor" fill-rule="evenodd"><path fill="#f0501e" d="M0.0 132.9C0.0 22.0 0.0 7.8 0.4 7.5C0.6 7.3 0.8 6.8 0.7 6.2C0.7 4.9 1.5 3.4 2.6 2.8C4.7 1.5 4.7 1.5 25.8 1.2C44.0 1.0 47.0 0.9 53.1 0.2C56.3 -0.2 99.9 0.0 102.6 0.4C103.7 0.6 106.3 0.8 108.4 1.0C116.2 1.5 125.2 2.3 128.0 2.8C129.7 3.0 133.7 3.7 136.2 4.0C138.9 4.4 142.9 5.2 144.4 5.6C145.1 5.8 146.6 6.2 147.9 6.5C150.2 7.0 151.2 7.3 156.2 8.9C157.7 9.4 159.1 9.7 159.3 9.8C159.5 9.8 162.0 10.7 163.6 11.4C164.0 11.6 165.6 12.2 167.1 12.9C168.6 13.5 170.5 14.4 171.3 14.9C172.1 15.4 173.1 15.9 173.6 16.1C174.0 16.2 174.8 16.6 175.4 17.0C177.2 18.2 180.2 20.1 181.7 21.1C188.1 25.2 198.6 36.5 202.0 42.9C202.2 43.4 203.0 44.8 203.7 46.1C204.4 47.4 205.0 48.5 205.0 48.6C205.0 48.7 205.6 49.9 206.3 51.4C208.6 56.3 210.9 63.4 211.9 69.0C212.1 70.0 212.3 71.3 212.5 72.0C214.2 79.4 214.2 93.9 212.5 102.0C210.9 109.6 207.6 120.3 206.4 121.8C206.2 122.0 205.7 123.0 205.3 124.0C204.1 126.6 202.3 129.9 200.7 132.2C200.0 133.2 198.8 135.0 197.4 137.1C196.9 137.8 196.0 139.1 195.2 139.9C194.5 140.7 193.4 141.9 192.9 142.6C192.3 143.3 191.5 144.1 191.1 144.5C190.7 144.8 189.8 145.7 189.0 146.4C186.3 148.9 183.0 151.8 182.8 151.8C182.6 151.8 181.4 152.6 179.9 153.7C178.4 154.8 176.4 156.2 175.3 156.8C174.2 157.4 172.5 158.3 171.5 158.8C170.5 159.4 169.3 160.0 168.9 160.2C168.5 160.3 167.5 160.7 166.8 161.0C156.5 165.1 144.1 164.6 136.3 159.8C133.2 157.8 129.3 154.2 127.5 151.6C127.0 150.9 126.6 150.3 126.5 150.2C126.2 150.0 124.3 146.6 124.1 146.0C124.0 145.7 123.7 145.1 123.4 144.7C123.2 144.3 122.6 142.8 122.2 141.2C121.8 139.6 121.2 137.3 120.8 136.0C119.5 130.6 119.4 117.5 120.8 115.7C122.2 113.8 122.2 113.8 146.1 113.9C153.5 114.0 159.6 114.0 159.8 113.9C160.1 113.6 160.0 112.5 159.6 112.0C159.4 111.7 158.8 110.9 158.4 110.3C158.0 109.6 156.8 107.9 155.8 106.5C153.5 103.5 153.0 102.7 152.1 101.4C151.7 100.8 151.0 99.9 150.5 99.4C150.0 98.8 149.3 97.9 148.9 97.3C148.5 96.7 147.7 95.7 147.2 95.1C146.8 94.6 145.8 93.4 145.1 92.5C143.5 90.5 140.2 86.4 137.9 83.6C136.9 82.4 135.0 80.2 133.8 78.7C132.6 77.2 130.8 75.0 129.9 73.9C128.9 72.8 127.8 71.4 127.3 70.8C126.9 70.1 126.1 69.2 125.6 68.8C125.1 68.3 124.1 67.1 123.3 66.1C121.7 64.0 118.9 60.6 117.3 58.8C115.8 57.3 111.4 51.7 108.1 47.4C105.2 43.6 101.3 40.3 100.2 40.6C99.6 40.8 97.1 43.3 95.7 45.2C95.1 46.0 94.2 47.0 93.7 47.5C92.2 49.0 88.5 53.2 88.0 53.8C87.8 54.1 86.4 55.8 84.9 57.5C83.4 59.2 81.5 61.5 80.6 62.5C79.8 63.5 78.4 65.1 77.6 66.1C76.7 67.1 75.5 68.5 74.9 69.2C73.9 70.6 73.3 71.3 71.1 73.7C70.6 74.4 69.6 75.5 69.0 76.2C68.4 77.0 67.2 78.4 66.4 79.4C65.5 80.3 64.5 81.6 64.1 82.1C63.0 83.7 60.4 87.0 59.5 87.9C59.2 88.3 58.3 89.4 57.6 90.2C56.9 91.1 55.6 92.8 54.7 93.9C51.4 98.2 49.4 100.9 48.4 102.3C47.6 103.7 47.1 104.3 46.0 105.7C45.5 106.4 44.6 107.7 44.0 108.8C43.4 109.8 42.6 111.2 42.2 111.8C40.7 114.2 40.6 114.2 54.9 114.3C61.5 114.4 69.9 114.6 73.6 114.7L80.3 114.8L80.7 115.5C81.9 117.3 81.0 130.8 79.1 138.5C78.6 140.5 78.1 142.8 77.9 143.7C77.6 145.1 76.2 149.3 75.0 152.8C73.1 158.2 72.5 159.9 72.2 160.1C72.1 160.2 72.0 160.5 72.0 160.7C72.0 161.1 69.0 168.2 67.4 171.5C66.6 173.2 66.0 174.6 66.0 174.8C66.0 175.0 65.6 175.7 65.1 176.4C64.6 177.0 64.2 177.7 64.2 177.9C64.3 178.3 61.3 184.1 59.5 187.1C58.7 188.5 58.0 189.8 58.0 189.9C58.0 190.0 57.6 190.7 57.1 191.5C56.6 192.2 56.2 192.9 56.2 192.9C56.3 193.2 51.1 201.4 49.2 204.3C48.7 205.1 48.1 206.1 47.9 206.6C47.7 207.0 47.1 207.8 46.7 208.4C46.2 209.0 44.6 211.4 43.0 213.7C39.0 219.6 38.6 220.2 30.2 230.6C22.2 240.6 8.3 253.8 2.8 256.6C2.4 256.8 2.0 257.2 1.9 257.5C1.8 257.9 1.5 258.0 0.9 258.0L0.0 258.0L0.0 132.9Z"/><path d="M536.0 153.7C535.9 153.6 534.3 153.5 532.4 153.4C525.6 153.1 520.4 152.7 519.6 152.5C519.2 152.4 517.5 152.2 515.8 152.1C514.0 152.0 512.2 151.8 511.6 151.6C511.1 151.5 509.4 151.1 507.9 150.9C506.4 150.7 504.7 150.4 504.2 150.2C503.8 150.1 502.0 149.7 500.4 149.4C498.7 149.0 496.8 148.6 496.1 148.4C495.4 148.2 493.9 147.7 492.8 147.4C490.1 146.6 488.5 146.1 488.1 145.7C487.9 145.6 487.4 145.4 486.9 145.2C486.5 145.1 485.6 144.8 484.9 144.5C484.2 144.3 482.9 143.8 482.1 143.5C481.3 143.2 480.4 142.8 480.2 142.6C479.9 142.3 474.9 139.3 472.9 138.2C472.3 137.8 469.8 136.0 469.0 135.3C468.7 135.0 467.8 134.2 466.9 133.5C466.1 132.8 465.0 131.8 464.6 131.3C463.0 129.0 462.3 128.2 461.8 127.9C461.3 127.6 457.9 122.7 457.4 121.4C457.2 121.0 456.8 120.4 456.5 120.2C456.2 120.0 455.9 119.5 455.8 119.1C455.8 118.7 455.5 118.0 455.2 117.5C454.2 115.4 452.0 109.1 452.0 108.0C452.0 107.6 451.8 106.8 451.6 106.2C451.4 105.6 451.1 104.1 451.0 102.8C450.9 101.4 450.6 99.3 450.5 98.0C450.4 96.6 450.3 79.5 450.3 54.6C450.3 14.0 450.3 13.5 450.7 13.3C451.7 12.7 491.9 13.0 492.4 13.6C492.9 14.0 492.9 16.0 492.9 54.7C493.0 82.3 493.1 96.0 493.3 97.3C493.6 99.6 494.7 103.3 495.6 105.4C496.4 106.9 500.2 111.1 501.5 111.7C501.8 111.8 502.8 112.2 503.6 112.6C504.4 113.0 505.6 113.5 506.1 113.8C507.4 114.5 511.6 115.7 513.6 116.0C514.5 116.1 515.9 116.4 516.9 116.6C522.9 117.9 554.7 118.5 561.0 117.5C562.0 117.3 563.8 117.1 565.0 116.9C566.2 116.7 567.6 116.4 568.1 116.4C569.1 116.2 572.5 115.3 574.2 114.7C574.7 114.5 575.5 114.1 575.9 113.7C576.3 113.3 576.9 113.0 577.2 113.0C577.5 113.0 577.8 112.9 577.9 112.8C577.9 112.6 578.4 112.4 578.9 112.2C582.8 111.0 587.1 104.9 588.2 99.1C588.3 98.4 588.6 97.4 588.7 96.9C588.9 96.2 589.0 83.2 589.0 54.9C589.0 15.8 589.0 13.9 589.4 13.5C590.1 12.8 631.1 12.7 631.7 13.4C632.3 13.9 632.3 96.7 631.8 100.4C631.1 105.4 629.9 110.5 629.0 113.0C628.6 114.0 628.2 115.3 628.0 115.9C627.6 117.1 626.5 119.5 625.5 121.0C625.1 121.6 624.3 123.2 623.6 124.4C623.0 125.7 622.3 126.9 622.0 127.1C621.7 127.2 620.9 128.1 620.2 129.0C618.9 130.7 616.1 133.5 613.1 136.1C611.5 137.6 610.1 138.6 607.6 140.1C606.9 140.5 605.7 141.3 604.9 141.9C604.0 142.5 603.1 143.0 602.7 143.1C602.4 143.2 602.0 143.4 601.8 143.6C601.6 143.7 601.0 144.0 600.5 144.2C600.0 144.4 598.8 144.9 597.8 145.2C596.7 145.6 595.3 146.2 594.5 146.5C591.6 147.7 590.8 148.0 588.1 148.7C586.6 149.2 584.3 149.7 583.0 150.0C581.7 150.3 579.6 150.8 578.4 151.0C577.1 151.3 574.6 151.7 572.8 151.9C570.9 152.1 568.9 152.4 568.2 152.5C564.3 153.3 536.7 154.3 536.0 153.7ZM247.1 151.4C247.1 151.3 247.0 150.8 246.9 150.4C246.7 149.7 246.7 96.2 246.9 85.5C246.9 81.2 247.1 80.8 248.6 80.7C249.2 80.7 275.8 80.7 307.8 80.7C346.9 80.8 366.7 80.7 368.3 80.5C369.6 80.4 371.8 80.1 373.1 80.0C375.1 79.8 376.0 79.5 377.4 78.9C380.8 77.2 385.8 72.7 385.8 71.3C385.8 71.0 386.0 70.1 386.4 69.2C387.6 66.0 387.1 60.1 385.5 58.1C385.2 57.7 385.0 57.3 385.0 57.2C385.0 56.8 383.9 55.2 382.9 54.1C382.1 53.3 378.0 51.0 377.3 51.0C377.0 51.0 376.6 50.8 376.4 50.6C376.1 50.5 375.2 50.2 374.5 50.0C373.7 49.9 372.3 49.6 371.4 49.4C369.8 49.1 362.5 49.0 310.5 49.0C249.8 49.0 248.0 49.0 248.0 48.3C248.0 47.7 252.0 42.2 254.0 40.0C254.5 39.5 255.2 38.7 255.5 38.1C255.8 37.6 256.5 36.7 256.9 36.2C257.4 35.6 258.2 34.6 258.7 33.9C259.2 33.3 259.9 32.5 260.2 32.2C260.5 31.9 261.0 31.2 261.3 30.8C261.5 30.3 262.6 28.8 263.7 27.6C264.8 26.3 265.8 25.1 265.8 25.0C265.8 24.9 266.1 24.5 266.4 24.1C266.8 23.6 267.5 22.8 268.0 22.1C268.5 21.5 269.2 20.6 269.5 20.3C270.5 19.3 272.0 17.2 272.0 16.9C272.0 16.7 272.4 16.2 272.8 15.7C273.3 15.2 273.9 14.5 274.1 14.2C274.4 13.7 275.0 13.4 275.6 13.2C277.0 12.9 368.0 12.9 371.8 13.2C373.3 13.4 375.2 13.6 375.9 13.7C376.6 13.9 378.0 14.1 379.0 14.3C384.8 15.2 393.0 17.1 394.6 18.0C395.2 18.3 395.7 18.5 395.9 18.5C396.3 18.5 400.0 20.0 400.4 20.3C400.5 20.4 401.2 20.7 401.9 20.9C402.6 21.1 403.4 21.6 403.9 21.9C404.3 22.2 405.5 22.9 406.6 23.5C409.9 25.2 415.4 29.5 416.3 31.0C416.5 31.4 417.0 31.8 417.2 31.9C417.8 32.1 421.0 35.9 422.3 38.0C422.7 38.8 423.3 39.5 423.5 39.7C423.8 39.9 424.0 40.3 424.1 40.7C424.2 41.1 424.4 41.6 424.6 41.8C424.8 41.9 425.2 42.7 425.5 43.5C425.8 44.2 426.5 45.8 427.0 46.9C427.6 48.0 428.0 49.1 428.0 49.3C428.0 49.6 429.1 54.6 429.5 55.9C429.9 57.4 430.3 64.2 430.1 67.9C430.0 71.9 429.5 74.5 427.9 80.2C427.1 83.2 425.3 87.2 424.3 88.2C424.1 88.4 424.0 88.7 424.0 88.9C424.0 89.1 423.7 89.5 423.4 90.0C423.0 90.4 422.8 90.8 422.8 90.9C422.8 91.2 419.9 95.0 419.2 95.6C417.5 96.9 416.4 97.9 416.1 98.6C415.5 99.7 411.8 102.7 409.3 104.1C408.9 104.3 408.1 104.8 407.5 105.3C404.5 107.2 394.6 111.8 393.3 111.8C393.0 111.8 392.5 111.9 392.1 112.0C390.7 112.6 386.3 113.7 384.6 114.0C383.7 114.2 381.7 114.5 380.2 114.8C373.6 116.0 371.9 116.0 329.8 116.1C294.1 116.1 290.2 116.2 289.9 116.5C289.5 116.9 289.5 118.7 289.4 133.7C289.4 149.2 289.3 150.4 288.9 151.1L288.5 151.7L267.9 151.7C251.9 151.7 247.2 151.7 247.1 151.4ZM650.9 151.6C650.7 151.6 650.3 151.5 649.9 151.4C649.0 151.2 649.0 150.4 650.1 149.2C650.5 148.7 651.3 147.8 651.8 147.1C652.2 146.5 653.3 145.3 654.1 144.4C654.9 143.6 655.8 142.5 656.0 141.9C656.3 141.4 656.9 140.6 657.3 140.1C658.5 138.7 660.6 136.0 661.0 135.2C661.2 134.9 662.3 133.5 663.5 132.1C664.8 130.7 665.9 129.2 666.0 128.9C666.1 128.6 666.6 127.9 667.1 127.2C667.6 126.6 668.2 125.8 668.4 125.5C668.7 125.2 669.5 124.1 670.4 123.2C671.2 122.3 672.0 121.2 672.2 120.8C672.3 120.3 672.6 120.0 672.7 120.0C672.9 120.0 673.0 119.8 673.1 119.5C673.2 119.2 673.6 118.6 674.1 118.2C674.5 117.7 675.1 117.1 675.3 116.7L675.7 116.1L730.5 116.0C772.1 115.9 785.7 115.8 786.6 115.5C793.2 113.9 795.5 111.5 795.5 105.9C795.5 103.0 794.3 99.8 793.0 99.1C792.6 98.9 792.2 98.5 792.1 98.3C792.0 98.0 791.5 97.6 790.9 97.4C790.3 97.2 789.4 96.8 788.8 96.6C787.7 96.2 785.1 96.1 742.1 96.0C710.2 95.9 696.4 95.7 695.8 95.6C695.3 95.4 693.5 95.1 691.8 95.0C690.0 94.8 688.3 94.5 687.9 94.4C687.1 94.1 685.5 93.6 682.2 92.8C681.4 92.6 680.4 92.4 680.1 92.2C677.0 91.1 675.5 90.5 675.3 90.5C674.9 90.5 672.5 89.3 672.0 88.9C671.4 88.3 670.1 87.5 668.6 86.8C667.5 86.2 664.5 83.7 663.1 82.0C662.6 81.4 661.8 80.6 661.3 80.2C660.9 79.7 660.5 79.3 660.5 79.2C660.5 79.1 659.8 78.0 658.9 76.7C656.7 73.5 655.1 69.7 654.6 66.5C654.5 65.9 654.3 64.9 654.1 64.2C652.8 59.9 653.4 48.2 655.3 42.3C655.6 41.6 655.9 40.4 656.2 39.7C656.5 38.5 657.7 36.3 659.6 33.2C659.9 32.8 660.4 32.0 660.6 31.5C661.2 30.5 664.1 27.3 664.9 26.8C665.7 26.2 668.6 24.0 669.8 23.1C670.3 22.6 671.0 22.2 671.2 22.1C671.5 22.0 671.8 21.8 671.8 21.6C672.0 21.3 673.4 20.5 675.6 19.7C677.7 19.0 679.7 18.1 680.0 17.8C680.2 17.7 681.1 17.4 681.9 17.2C682.7 17.0 684.0 16.6 684.8 16.4C685.5 16.2 686.4 16.0 686.8 16.0C687.1 16.0 687.6 15.8 687.9 15.6C688.2 15.4 688.7 15.3 689.1 15.3C689.5 15.2 690.6 15.1 691.5 14.9C692.4 14.7 694.2 14.4 695.6 14.2C697.0 13.9 699.0 13.6 700.0 13.5C703.4 12.9 831.9 12.9 832.1 13.4C832.4 14.2 831.8 15.4 830.6 16.7C830.0 17.3 829.2 18.3 828.8 18.8C827.9 20.2 826.3 22.3 824.9 23.9C824.2 24.6 823.8 25.2 820.5 29.7C819.5 31.1 818.5 32.3 818.2 32.4C818.0 32.5 817.8 32.6 817.8 32.7C817.8 32.9 816.8 34.5 815.4 36.5C815.0 37.1 814.1 38.3 813.4 39.1C812.7 40.0 811.7 41.2 811.1 42.0C810.6 42.8 809.8 43.9 809.2 44.5C808.7 45.1 807.8 46.2 807.3 46.8C806.8 47.5 806.1 48.2 805.7 48.5C805.2 48.8 801.6 48.9 754.6 49.0C698.8 49.2 702.6 49.0 699.3 50.7C695.6 52.6 694.0 57.3 695.5 62.2C696.2 64.6 699.1 66.9 702.5 67.8C703.0 68.0 720.4 68.1 748.1 68.2C793.6 68.4 798.5 68.5 800.0 69.4C800.4 69.6 801.1 69.7 801.6 69.7C803.1 69.7 808.7 70.9 810.9 71.6C811.4 71.8 812.7 72.2 813.8 72.5C814.8 72.8 815.9 73.3 816.1 73.5C816.4 73.8 816.9 74.0 817.2 74.1C818.8 74.6 822.6 76.8 823.9 77.9C824.1 78.2 824.9 78.8 825.5 79.2C826.1 79.7 826.8 80.3 827.1 80.6C827.3 80.9 828.0 81.6 828.6 82.2C830.3 84.1 831.9 86.2 832.1 86.8C832.2 87.1 832.5 87.5 832.6 87.8C832.8 88.0 833.0 88.4 833.1 88.7C833.2 89.1 833.5 89.6 833.8 90.0C836.3 93.5 837.8 105.8 836.5 113.6C836.4 114.6 836.1 116.2 836.0 117.2C835.6 120.1 835.2 121.5 834.7 122.5C834.5 123.0 834.2 123.8 834.1 124.3C834.0 124.9 833.7 125.7 833.5 126.2C833.2 126.7 833.0 127.2 833.0 127.4C833.0 127.5 832.8 127.8 832.5 127.9C832.2 128.1 832.0 128.4 832.0 128.6C832.0 129.5 830.4 131.9 826.5 136.7C825.9 137.4 825.3 138.0 825.2 138.0C825.1 138.0 824.8 138.2 824.5 138.5C824.2 138.8 823.2 139.6 822.3 140.2C821.4 140.8 820.3 141.6 820.0 141.9C819.7 142.2 819.0 142.6 818.6 142.8C818.2 143.1 817.7 143.4 817.5 143.5C816.3 144.2 813.6 145.4 810.9 146.4C807.6 147.7 807.5 147.7 799.4 149.7C798.2 150.0 794.2 150.6 789.5 151.2C786.4 151.6 651.9 152.0 650.9 151.6ZM857.4 151.6C855.9 151.4 856.0 156.8 856.1 81.9C856.1 44.3 856.2 13.4 856.3 13.3C856.7 13.0 862.3 12.9 880.5 12.9C898.3 13.0 898.4 13.0 899.0 13.5C899.4 14.0 899.5 14.2 899.4 15.0C899.1 16.8 899.2 61.0 899.5 61.5C899.8 62.0 900.8 62.2 902.8 62.1C903.1 62.0 919.6 62.1 939.4 62.1C985.7 62.1 981.3 62.2 981.6 61.3C981.7 61.1 981.8 50.3 981.8 37.4C981.7 15.8 981.8 13.9 982.2 13.5C982.6 13.0 983.5 13.0 1003.2 13.0L1023.7 13.0L1024.1 13.6C1024.5 14.4 1024.5 150.8 1024.1 151.3C1023.5 151.9 982.7 151.9 982.2 151.3C981.9 150.9 981.8 144.1 981.8 101.1C981.8 99.9 981.6 98.9 981.4 98.7C981.1 98.2 900.5 97.9 899.8 98.4C899.3 98.7 899.2 100.6 899.2 125.5C899.1 146.5 899.1 151.0 898.8 151.3C898.5 151.7 860.2 151.9 857.4 151.6ZM1103.4 151.6C1103.0 151.2 1103.0 146.0 1102.9 99.5C1102.9 59.1 1102.8 49.7 1102.6 49.5C1102.3 49.2 1096.1 49.1 1070.6 49.0C1053.3 48.9 1039.0 48.8 1038.8 48.7C1038.7 48.6 1038.8 48.3 1038.9 48.1C1039.1 47.8 1039.5 47.1 1039.9 46.4C1040.3 45.7 1041.1 44.5 1041.8 43.7C1042.5 42.9 1043.4 41.8 1043.8 41.3C1044.5 40.2 1046.0 38.3 1048.3 35.4C1049.1 34.5 1050.2 33.1 1050.7 32.3C1051.5 31.1 1052.8 29.3 1055.3 26.2C1055.5 25.9 1056.0 25.3 1056.2 25.0C1057.7 22.7 1058.0 22.3 1058.3 22.1C1058.7 21.8 1060.1 20.2 1061.8 17.7C1062.5 16.8 1063.1 16.0 1063.3 15.9C1063.5 15.9 1064.1 15.2 1064.5 14.5C1064.9 13.8 1065.5 13.2 1065.7 13.1C1066.3 12.9 1221.8 13.0 1222.1 13.2C1222.2 13.4 1222.2 13.6 1222.2 13.8C1221.5 15.1 1219.6 17.8 1217.8 19.7C1217.3 20.4 1216.4 21.6 1215.9 22.4C1215.4 23.2 1214.3 24.7 1213.4 25.8C1211.9 27.4 1211.1 28.4 1209.5 30.9C1209.2 31.3 1208.8 31.7 1208.6 31.9C1208.3 32.1 1207.5 33.0 1206.9 33.9C1205.2 36.4 1204.6 37.2 1203.6 38.3C1203.1 38.8 1202.8 39.4 1202.8 39.5C1202.8 39.6 1202.5 39.9 1202.2 40.0C1201.6 40.3 1201.4 40.5 1200.2 42.5C1199.9 43.0 1199.1 44.1 1198.4 44.9C1197.8 45.8 1197.1 46.8 1197.0 47.1C1196.8 47.4 1196.3 48.0 1195.9 48.3L1195.1 48.9L1172.2 48.9C1159.7 49.0 1148.7 49.0 1147.8 49.0C1146.4 49.0 1146.2 49.1 1146.1 49.6C1146.0 49.9 1146.0 72.8 1145.9 100.5C1145.9 142.2 1145.8 151.0 1145.5 151.3C1145.2 151.7 1103.8 152.0 1103.4 151.6ZM1237.3 151.4C1236.7 150.7 1236.9 13.7 1237.4 13.3C1237.8 13.1 1242.5 13.0 1258.9 13.0L1280.0 13.0L1280.0 82.4L1280.0 151.8L1258.8 151.7C1241.6 151.7 1237.5 151.6 1237.3 151.4Z"/><path d="M557.5 245.1C551.9 244.5 545.9 241.8 543.6 238.8C541.4 235.9 539.5 232.0 538.6 228.5C537.8 225.0 537.8 216.3 538.6 213.2C540.7 205.3 544.1 201.1 550.6 197.9C554.1 196.2 561.2 195.5 564.8 196.6C565.6 196.8 566.4 197.0 566.6 197.0C567.1 197.0 567.9 197.3 570.1 198.4C573.7 200.1 577.6 204.1 578.8 207.1C578.9 207.5 579.2 208.0 579.4 208.2C580.5 209.6 582.4 221.7 581.8 223.5C581.5 224.2 580.2 224.2 566.0 224.2C549.1 224.2 550.5 224.0 550.9 226.7C552.2 233.9 558.5 237.9 564.5 235.1C566.1 234.4 568.0 232.1 568.0 230.9C568.0 229.3 570.3 229.3 577.4 230.7C581.1 231.4 581.2 231.5 580.1 233.9C578.2 238.2 574.8 241.5 570.2 243.5C569.2 243.9 568.1 244.4 567.9 244.5C566.2 245.2 561.0 245.5 557.5 245.1ZM654.2 244.9C649.4 244.2 647.7 243.5 643.9 240.9C641.3 239.1 640.5 238.3 639.8 236.9C639.6 236.3 639.1 235.4 638.7 234.8C638.1 233.6 637.3 231.3 637.6 231.1C637.7 230.9 640.3 230.3 641.2 230.1C645.4 229.6 649.1 229.2 649.4 229.3C649.5 229.4 650.1 230.3 650.5 231.2C652.3 235.1 654.4 236.1 660.1 236.1C665.2 236.1 667.2 235.3 668.3 232.8C669.8 229.4 667.6 227.8 659.0 226.1C658.0 225.9 656.6 225.6 655.9 225.4C655.2 225.2 653.7 224.8 652.5 224.5C645.8 222.7 640.6 218.8 639.5 214.6C637.6 208.0 640.6 201.2 646.7 198.2C651.9 195.7 662.6 195.3 669.2 197.4C669.9 197.6 670.7 197.9 671.0 197.9C671.7 198.1 673.9 199.7 675.2 200.9C677.7 203.3 680.1 208.5 678.6 208.5C678.6 208.5 677.2 208.8 675.6 209.3C673.4 209.9 672.0 210.1 670.3 210.1L667.9 210.1L667.3 209.2C665.7 206.7 664.3 205.8 661.8 205.4C654.8 204.1 649.1 206.5 650.8 210.1C651.4 211.4 654.7 212.8 660.1 213.9C661.0 214.1 661.9 214.3 662.0 214.4C662.1 214.4 663.0 214.7 664.0 214.9C672.3 216.6 677.5 219.4 680.1 223.8C681.7 226.7 681.3 233.9 679.4 236.2C679.2 236.5 678.7 237.3 678.2 238.1C676.7 240.7 672.7 243.3 668.5 244.3C665.0 245.2 657.9 245.5 654.2 244.9ZM751.6 245.1C748.7 244.6 746.3 243.2 744.3 240.9C742.5 238.7 742.5 238.3 742.3 221.8C742.2 214.0 742.0 207.5 741.9 207.3C741.8 207.1 741.1 207.0 739.8 207.0C736.3 207.0 736.5 207.3 736.5 201.8C736.5 196.8 736.4 197.0 739.4 197.0C742.1 197.0 742.1 196.9 742.2 193.5C742.2 187.9 742.2 188.3 743.1 187.4C743.8 186.8 746.3 185.1 748.6 183.9C749.8 183.2 751.7 182.1 752.5 181.6C754.6 180.1 754.8 180.5 754.7 189.1C754.7 194.3 754.8 196.4 755.0 196.6C755.2 196.9 756.1 197.0 758.9 197.0C763.6 197.0 763.3 196.6 763.2 202.1C763.1 207.4 763.4 207.1 758.9 207.0C756.4 206.9 755.5 207.0 755.2 207.2C754.6 207.7 754.5 231.5 755.1 232.8C755.9 234.8 758.0 235.5 760.2 234.6C762.9 233.5 763.5 234.5 763.9 240.6C764.1 243.3 764.0 243.6 762.7 244.0C762.2 244.1 761.4 244.4 760.8 244.6C759.7 245.0 753.2 245.3 751.6 245.1ZM966.6 245.0C964.6 244.7 960.2 243.6 960.0 243.3C959.9 243.2 959.4 242.8 958.8 242.4C955.3 240.4 952.2 237.0 950.9 233.6C950.7 233.1 950.4 232.4 950.2 232.1C947.2 225.6 947.9 212.6 951.5 206.8C956.1 199.2 961.8 196.1 971.0 196.1C974.5 196.2 975.4 196.2 976.6 196.7C981.1 198.2 983.1 199.4 985.7 202.2C988.5 205.1 989.7 207.6 991.4 213.2C991.9 215.1 992.4 222.8 992.1 223.6L991.8 224.2L976.8 224.2C966.8 224.3 961.8 224.4 961.6 224.5C960.4 225.5 962.3 231.0 964.5 233.2C966.5 235.1 968.2 235.8 970.8 235.8C974.9 235.9 977.4 234.3 978.8 230.6C979.2 229.5 980.0 229.4 982.3 229.8C983.5 230.1 984.8 230.3 985.4 230.3C986.7 230.2 989.6 230.9 990.5 231.4C991.5 231.9 990.9 233.8 988.6 237.2C984.6 243.3 976.1 246.3 966.6 245.0ZM1166.2 244.9C1163.9 244.4 1160.0 242.2 1160.0 241.4C1160.0 241.3 1159.7 240.8 1159.4 240.3C1158.0 238.3 1158.0 237.6 1157.8 222.2C1157.7 205.6 1158.0 207.0 1154.9 207.0C1151.9 207.0 1152.0 207.2 1152.0 201.9C1152.0 196.8 1151.8 197.1 1154.8 197.0C1157.7 196.8 1157.6 197.0 1157.7 192.0C1157.9 187.7 1158.1 186.8 1159.1 186.8C1159.3 186.8 1161.3 185.6 1164.0 183.9C1164.2 183.7 1165.0 183.3 1165.8 182.9C1166.5 182.5 1167.6 181.8 1168.2 181.4C1170.1 180.1 1170.1 180.2 1170.1 188.9C1170.1 197.8 1169.7 197.0 1174.5 197.0C1179.1 197.0 1178.8 196.7 1178.7 201.8C1178.6 207.1 1178.9 206.8 1174.3 206.9C1171.5 207.0 1170.7 207.2 1170.4 207.5C1170.0 208.0 1170.1 231.3 1170.5 232.6C1171.2 234.6 1173.6 235.6 1175.9 234.7C1177.3 234.0 1178.5 234.1 1178.6 234.8C1179.2 237.8 1179.6 242.6 1179.3 243.2C1178.5 244.7 1170.3 245.7 1166.2 244.9ZM1249.6 245.0C1248.5 244.9 1247.2 244.6 1246.7 244.4C1246.2 244.2 1245.6 244.0 1245.4 244.0C1244.5 244.0 1240.6 242.1 1239.2 240.9C1236.8 239.0 1234.0 235.5 1234.0 234.6C1234.0 234.4 1233.8 233.8 1233.5 233.3C1232.3 231.0 1233.2 230.4 1238.1 230.1C1239.1 230.1 1240.8 229.8 1241.9 229.5C1244.3 228.9 1244.8 229.1 1245.8 230.9C1247.6 234.5 1249.0 235.5 1253.0 236.0C1256.4 236.5 1259.4 236.1 1262.2 234.7C1264.8 233.4 1264.5 228.8 1261.8 228.1C1261.4 228.0 1260.6 227.8 1259.9 227.5C1259.2 227.3 1257.7 226.9 1256.6 226.6C1254.7 226.2 1249.2 224.8 1247.1 224.2C1245.8 223.9 1243.1 222.8 1242.0 222.2C1241.5 222.0 1241.0 221.8 1240.9 221.8C1240.5 221.8 1239.1 220.6 1237.6 219.1C1231.4 212.6 1234.4 201.0 1243.1 197.9C1247.4 196.3 1247.6 196.2 1253.1 196.1C1263.3 195.8 1269.6 198.1 1272.5 203.1C1273.7 205.2 1274.8 207.3 1274.8 207.6C1274.8 208.4 1268.9 210.0 1265.5 210.2L1263.6 210.3L1262.8 209.2C1260.7 206.2 1258.3 205.0 1254.4 205.0C1248.9 205.0 1246.0 206.4 1246.0 209.0C1246.0 211.3 1247.4 211.9 1259.5 214.9C1272.4 218.1 1276.3 221.5 1276.5 229.7C1276.6 232.9 1274.7 237.7 1272.7 239.4C1270.0 241.6 1268.4 242.7 1266.4 243.5C1265.5 243.8 1264.5 244.2 1264.1 244.4C1262.4 245.1 1254.4 245.5 1249.6 245.0ZM263.1 244.0L261.1 243.9L261.0 213.9C261.0 184.8 261.0 180.2 261.5 179.5C261.9 178.9 273.1 179.0 273.7 179.6C274.3 180.2 274.5 242.8 273.9 243.5C273.6 244.0 267.0 244.3 263.1 244.0ZM340.2 244.0L336.1 243.9L336.1 220.8C336.0 203.9 336.1 197.6 336.3 197.3C336.6 196.9 346.4 196.8 347.0 197.2C347.4 197.5 347.7 199.2 347.7 201.0C347.8 202.5 348.1 202.7 349.1 201.9C351.6 199.8 353.3 198.6 354.2 198.2C354.9 197.9 355.6 197.6 355.9 197.5C359.0 196.0 365.5 195.6 368.6 196.7C374.4 198.7 376.7 201.0 378.4 206.5L379.0 208.5L379.0 226.0C379.0 238.8 379.0 243.6 378.8 243.8C378.2 244.4 367.5 244.2 367.1 243.6C366.8 243.2 366.8 240.4 366.8 229.8C366.8 209.9 366.5 208.4 362.3 206.3C359.2 204.8 353.2 206.2 351.1 208.9C348.9 211.8 348.7 213.4 348.6 229.8C348.5 239.4 348.3 243.6 348.2 243.7C347.7 244.1 344.8 244.2 340.2 244.0ZM850.8 244.1C850.1 244.0 849.4 243.8 849.3 243.7C849.1 243.5 849.0 237.9 848.9 227.1C848.8 208.8 848.8 208.9 847.1 207.3C844.4 205.0 840.7 204.9 837.3 207.2C833.5 209.8 833.0 212.5 833.0 230.9C833.0 241.7 832.9 243.3 832.6 243.6C832.1 244.2 821.2 244.2 820.8 243.7C820.3 243.1 820.5 198.0 821.0 197.4C821.4 196.9 831.2 196.8 831.7 197.3C831.9 197.5 832.0 198.4 832.0 199.6C832.0 202.5 832.3 202.9 833.8 201.5C837.6 197.9 841.9 196.1 846.6 196.1C851.8 196.1 854.5 197.2 858.1 200.6C860.6 203.1 860.2 203.1 863.1 200.5C866.1 197.8 870.4 196.0 873.8 196.0C883.7 196.0 888.8 200.5 889.8 209.9C890.1 213.3 890.0 243.4 889.7 243.7C889.5 243.9 887.8 244.0 883.8 244.0C879.7 244.0 878.0 243.9 877.8 243.7C877.6 243.5 877.5 240.0 877.5 229.5C877.5 209.3 877.3 207.7 873.9 206.1C871.0 204.8 865.1 206.6 863.7 209.3C861.9 212.9 861.8 213.7 861.7 229.7C861.6 241.5 861.6 243.3 861.3 243.6C860.9 243.9 853.6 244.3 850.8 244.1ZM454.3 243.7C454.2 243.5 453.7 242.6 453.4 241.8C453.0 240.9 452.5 239.9 452.3 239.6C452.2 239.4 452.0 238.9 452.0 238.7C452.0 238.5 451.8 237.8 451.5 237.2C451.2 236.6 450.7 235.3 450.4 234.4C450.0 233.4 449.6 232.3 449.4 231.9C448.7 230.4 448.0 228.6 447.3 226.4C446.8 225.1 446.4 224.0 446.3 223.9C446.1 223.7 445.5 222.3 444.9 220.7C444.3 219.0 443.6 217.5 443.5 217.3C443.4 217.1 442.9 216.0 442.5 214.9C442.1 213.8 441.6 212.5 441.4 212.1C441.2 211.7 440.8 210.7 440.5 209.9C439.7 207.7 436.8 200.8 436.3 199.9C436.1 199.6 435.9 198.8 435.9 198.2L435.9 197.1L442.0 197.1L448.1 197.1L448.5 198.0C449.0 198.8 449.5 200.1 450.2 201.9C450.4 202.3 450.9 203.8 451.4 205.2C451.9 206.7 452.4 208.0 452.5 208.1C452.7 208.3 453.2 209.7 453.6 211.2C454.1 212.6 454.6 214.0 454.8 214.1C454.9 214.2 455.0 214.5 455.0 214.7C455.0 214.9 455.2 215.4 455.4 215.8C455.8 216.7 457.1 220.5 457.7 222.4C459.8 229.2 460.2 229.2 462.0 222.8C462.3 221.5 464.2 216.3 464.5 215.6C464.6 215.4 465.2 213.7 465.9 211.9C466.5 210.1 467.1 208.4 467.3 208.2C467.4 208.0 467.8 206.9 468.1 205.8C468.8 203.9 469.6 201.9 470.5 199.8C470.8 199.3 471.0 198.7 471.0 198.6C471.0 198.4 471.3 198.0 471.6 197.7L472.2 197.0L477.6 197.0C483.2 197.0 483.8 197.1 483.8 197.7C483.8 198.0 482.9 200.8 482.5 201.6C481.8 203.2 481.1 204.9 480.5 206.6C479.6 208.9 478.2 212.6 477.5 214.2C477.2 214.9 476.4 216.8 475.7 218.6C475.0 220.4 474.3 222.0 474.2 222.2C473.7 223.2 472.9 225.3 472.0 228.0C471.8 228.8 471.4 229.7 471.2 230.1C470.9 230.5 470.8 231.0 470.8 231.2C470.8 231.3 470.6 231.8 470.4 232.2C469.9 233.2 468.2 237.2 467.9 238.4C467.5 239.5 466.0 243.2 465.7 243.7C465.5 243.9 464.1 244.0 460.0 244.0C456.0 244.0 454.5 243.9 454.3 243.7ZM1052.3 243.7C1052.0 243.3 1051.8 197.7 1052.1 197.2C1052.4 196.9 1062.6 196.9 1062.9 197.3C1063.1 197.5 1063.3 198.5 1063.4 199.5C1063.7 202.9 1063.8 202.9 1066.6 200.7C1071.0 197.2 1073.8 196.1 1078.8 196.1C1088.5 196.1 1094.0 200.8 1094.8 209.8C1095.1 213.5 1095.0 243.4 1094.7 243.7C1094.1 244.3 1083.4 244.1 1082.9 243.5C1082.5 243.1 1082.5 241.8 1082.5 230.2C1082.5 216.1 1082.3 211.6 1081.5 209.6C1079.1 203.8 1068.9 204.5 1066.0 210.6C1064.6 213.5 1064.4 215.8 1064.3 230.2C1064.2 237.4 1064.1 243.3 1064.0 243.6C1063.6 244.2 1052.8 244.2 1052.3 243.7ZM568.9 216.3C569.9 215.4 568.7 210.8 566.9 208.6C563.5 204.5 556.0 204.8 553.0 209.2C551.4 211.4 550.4 215.6 551.3 216.2C552.3 216.8 568.1 216.9 568.9 216.3ZM979.2 216.3C979.9 215.9 979.9 214.4 979.2 212.1C976.9 205.5 970.2 203.6 964.7 207.8C962.7 209.3 960.5 215.6 961.7 216.1C962.9 216.7 978.3 216.8 979.2 216.3Z"/></g></symbol></svg>
+
+<section class="home" id="top">
+ <header><div class="in">
+  <a href="#top" aria-label="Pushti Investments, home"><svg viewBox="0 0 1281 258" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Main"><a href="#grow">Two kinds of growing</a><a href="#keep">What we do</a><a href="#yours">Your wall</a><a class="btn" href="#talk">Talk to us</a></nav>
+ </div></header>
+ <div class="room">
+  <div class="words" id="words" aria-live="polite"><h1>Every birthday, two marks on the door frame.</h1><p>On the left, how tall Tara is. On the right, what ₹5,000 a month has become since the week she was born.</p><div class="go"><button class="btn" type="button" data-go="0">Start from day one</button></div></div>
+  <div class="stage"><svg id="scene" role="img" aria-label="A violet door in a white frame. Pencil marks on the left side show a child’s height at each birthday. Orange marks on the right show her savings."></svg></div>
+ </div>
+ <div class="floor"><div class="in"><button class="btn o" id="next" type="button">Next birthday</button><div class="ruler" id="ruler"><input type="range" id="age" min="0" max="25" step="1" value="18" aria-label="Tara’s age"></div><span class="age" id="ageo" aria-hidden="true">Age 18</span></div></div>
+</section>
+
+<main>
+<section class="band grow" id="grow"><div class="in">
+ <div class="top"><h2>She grew most at the start. The money grew most at the end.</h2><p>Each stroke is one year. Grey is how much taller Tara got. Orange is how much her fund went up.</p></div>
+ <div class="bars" id="bars" role="img" aria-label="Eighteen years side by side. Height gained falls from 25 centimetres in the first year to nothing in the last. Money added rises from 0.6 lakh to 3.4 lakh rupees."></div>
+ <p class="fact" id="fact">In her last year at home Tara grew 0 cm. Her fund grew ₹3.4 lakh, and only ₹60,000 of that came from her parents.</p>
+</div></section>
+
+<section class="band keep" id="keep"><div class="in">
+ <h2>Three things keep the marks going.</h2>
+ <div class="three" id="three">
+  <article><svg viewBox="0 0 360 300" aria-hidden="true" id="p1"></svg><h3>The marks</h3><p>A fixed amount goes in every month. We help you choose the fund, and look at it with you every birthday.</p><p>Mutual funds and SIPs</p></article>
+  <article><svg viewBox="0 0 360 300" aria-hidden="true" id="p2"></svg><h3>The wall</h3><p>A landlord would paint over them. We help you find the loan for a wall you can write on.</p><p>Home loans, loan against property, education loans</p></article>
+  <article><svg viewBox="0 0 360 300" aria-hidden="true" id="p3"></svg><h3>The hand with the pencil</h3><p>If you are ill, or not there one year, somebody still has to make the mark. Cover is there for that year.</p><p>Life cover and health cover</p></article>
+ </div>
+</div></section>
+
+<section class="band yours" id="yours"><div class="in">
+ <div><h2>Start your own wall.</h2><p class="lead">Put in your child’s age today. The first orange mark goes on their next birthday.</p>
+  <div class="f"><label for="kid">Your child’s name</label><input type="text" id="kid" maxlength="14" autocomplete="off" placeholder="Leave empty if you like"></div>
+  <div id="dials"></div>
+  <div class="sum" id="sum" aria-live="polite"></div></div>
+ <svg id="mine" role="img" aria-label="A door frame with your child’s future marks"></svg>
+</div></section>
+
+<section class="band new2" id="talk"><div class="in">
+ <div><h2>Let’s make the first mark.</h2><span class="today" id="msg"></span><span class="date" id="date"></span><button class="btn" id="copy" type="button">Copy this message</button></div>
+ <div>
+  <p class="call"><b>Kunj Popat</b><a href="tel:+917046811082">+91 70468 11082</a></p>
+  <p class="call"><b>Madhur Popat</b><a href="tel:+919429085938">+91 94290 85938</a></p>
+  <p>408, Iscon Emporio, Jodhpur Cross Road,<br>beside Star Bazaar, Satellite, Ahmedabad 380015</p>
+  <p class="at"><a href="https://www.google.com/maps/search/?api=1&query=Iscon+Emporio+Jodhpur+Cross+Road+Satellite+Ahmedabad+380015">Open in Google Maps</a></p>
+  <p class="at"><a href="mailto:pushtiinvestments656@gmail.com" style="overflow-wrap:anywhere">pushtiinvestments656@gmail.com</a></p>
+ </div>
+</div></section>
+</main>
+
+<!-- BEFORE LAUNCH: add the AMFI registration (ARN) and IRDAI licence numbers to this footer. -->
+<footer><div class="in">
+ <svg viewBox="0 0 1281 258" role="img" aria-label="Pushti Investments"><use href="#logo"/></svg>
+ <div><p>Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>
+ <p>Tara is an example. Her fund assumes ₹5,000 a month and 10% growth every year; real returns go up and down and are not guaranteed. Her heights are typical figures, not medical advice. This page is general information, not personal advice. Cover depends on the terms of the policy, and loans on the lender’s approval.</p></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const big=n=>n>=1e7?'₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore':n>=1e5?'₹'+(n/1e5).toFixed(1).replace(/\.0$/,'')+' lakh':inr(n);
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const sip=(m,y,r=10)=>{const i=r/1200;return m*((1+i)**(y*12)-1)/i*(1+i)};
+
+// Tara's height each birthday. The money is drawn to a scale where it meets her at eighteen.
+const CM=[50,75,87,95,102,109,115,121,127,132,138,144,150,155,158,160,161,162,162];
+const tall=a=>CM[Math.min(a,18)],fund=a=>sip(5000,a),cm=v=>v/fund(18)*162;
+const DOOR=205,TOP=246;
+
+// A hand-drawn line: slightly bent, never the same twice, but steady between redraws.
+const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const line=(x1,x2,y,s)=>{const j=k=>(rnd(s+k)-.5)*3.4;return`M${x1+j(1)} ${y+j(2)}C${x1+(x2-x1)*.3} ${y+j(3)} ${x1+(x2-x1)*.7} ${y+j(4)} ${x2+j(5)} ${y+j(6)}`};
+const mark=(x1,x2,y,s,col,w,extra='',cls='mk',txt='')=>`<g class="${cls}" ${extra}><path pathLength="1" d="${line(x1,x2,y,s)}" stroke="${col}" stroke-width="${w}"/>${txt}</g>`;
+
+let S={},age=18,shown=18,timer=0;
+function build(){
+ const el=$('scene'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const phone=innerWidth<=860,u=H/TOP,side=phone?66:104,wide=Math.min(W-side*2,DOOR*u*.96),j=wide*.2,x0=phone?(W-wide)/2:Math.min((W-wide)/2+26,W-side-wide),x1=x0+wide,y=c=>H-c*u;
+ S={u,y,x0,x1,j,W,H,phone};
+ const a=x0+j,b=x1-j,dw=(b-a)/2,dh=DOOR*u,t=y(DOOR);
+ const leaf=x=>`<rect x="${x}" y="${t}" width="${dw}" height="${dh}" fill="#46258a"/>`+[[.05,.27],[.35,.3],[.69,.26]].map(([p,h])=>{
+  const X=x+dw*.17,Y=t+dh*p,w=dw*.66,hh=dh*h,e=Math.max(3,dw*.05);
+  return`<rect x="${X}" y="${Y}" width="${w}" height="${hh}" fill="#371b72"/><path d="M${X+w} ${Y}v${hh}h${-w}l${e} ${-e}h${w-2*e}v${2*e-hh}z" fill="#6440b0"/><rect x="${X+e}" y="${Y+e}" width="${w-2*e}" height="${hh-2*e}" fill="#4e2b97"/>`}).join('');
+ const jamb=x=>`<rect x="${x}" y="${t}" width="${j}" height="${dh}" fill="#fdfcf7"/><path d="M${x+3.5} ${t}V${H}M${x+j-3.5} ${t}V${H}" stroke="#d9d8cf" stroke-width="1.5"/>`;
+ // toran: marigold strings and mango leaves
+ const n=phone?9:13,gap=(b-a)/n,r=gap*.21;let tor='';
+ for(let i=0;i<=n;i++){const X=a+gap*i,L=i%2?4:2;
+  for(let k=0;k<L;k++){const q=(i+k)%2;tor+=`<circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r}" fill="${q?'#ff9d1c':'#f0501e'}"/><circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r*.48}" fill="${q?'#ffc04a':'#ff7a3c'}"/>`}
+  if(i<n){const c=X+gap/2,l=gap*1.15;tor+=`<path d="M${c} ${t}q${gap*.3} ${l*.45} 0 ${l}q${-gap*.3} ${-l*.55} 0 ${-l}" fill="#2c7a46"/><path d="M${c} ${t}v${l*.86}" stroke="#7fc07f" stroke-width="1.2"/>`}}
+ let m='';
+ for(let k=0;k<=25;k++){
+  const fs=phone?12:15;
+  if(k<=18){const Y=y(tall(k));m+=mark(x0+j*.36,a-2,Y,k,'#4a4852',phone?1.6:2.2,`data-k="${k}" data-s="l"`,'mk',`<text class="hand" x="${x0+j*.3}" y="${Y+fs*.35}" font-size="${fs}" text-anchor="end" fill="#4a4852">${k}</text>`)}
+  if(k&&k<22){const Y=y(cm(fund(k)));m+=mark(b+2,x1-j*.36,Y,k+40,'#f0501e',phone?2:3,`data-k="${k}" data-s="r"`,'mk',`<text class="hand" x="${x1-j*.3}" y="${Y+fs*.35}" font-size="${fs}" fill="#a83208">${k}</text>`)}
+ }
+ const bw=(b-a)*.44,bh=Math.max(13,7*u),pl=(b-a)*.38;
+ el.innerHTML=`<path d="M${x1} ${y(DOOR+15)}l${wide*.09} ${15*u}V${H}H${x1}z" fill="#2a155222"/>
+ <rect x="${x0-6}" y="${y(DOOR+15)}" width="${wide+12}" height="${15*u}" fill="#fdfcf7"/><path d="M${x0-6} ${t}h${wide+12}M${x0-6} ${y(DOOR+11)}h${wide+12}" stroke="#d9d8cf" stroke-width="1.5"/>
+ ${leaf(a)}${leaf(a+dw)}<path d="M${a+dw} ${t}V${H}" stroke="#251050" stroke-width="3"/><path d="M${a} ${t}h${b-a}v${5*u}H${a}zM${a} ${t}h${2.5*u}V${H}H${a}z" fill="#2a155266"/>
+ ${[-1,1].map(q=>`<circle cx="${a+dw+q*dw*.09}" cy="${y(98)}" r="${3.4*u}" fill="none" stroke="#f4c657" stroke-width="${1.2*u}"/><circle cx="${a+dw+q*dw*.09}" cy="${y(101.4)}" r="${1.5*u}" fill="#ffe08a"/>`).join('')}
+ ${jamb(x0)}${jamb(b)}${tor}
+ <g id="sun" fill="#fffbe0" opacity=".27"><g transform="translate(0 ${-H*.16}) scale(${H/400})"><path d="M0 0h70l60 150h-70zM82 0h70l60 150h-70zM65 162h70l60 150h-70zM147 162h70l60 150h-70zM130 324h70l60 150h-70zM212 324h70l60 150h-70z"/></g></g>${m}
+ <g class="slide" id="gl"><text class="hand" x="${x0-14}" text-anchor="end" font-weight="700" fill="#2a1552" id="tl"></text></g>
+ <g class="slide" id="gr"><text class="hand" x="${x1+14}" font-weight="700" fill="#a83208" id="tr"></text></g>
+ <g class="slide" id="book"><rect x="${a-j*.5}" y="${-bh-14}" width="${bw+j*.5}" height="${bh+28}" fill="transparent"/><rect x="${a}" y="${-bh+3}" width="${bw-4}" height="${bh-6}" fill="#fff6dc"/><path d="M${a} ${-bh/2}h${bw-5}M${a} ${-bh*.33}h${bw-5}M${a} ${-bh*.67}h${bw-5}" stroke="#d8c79a"/><rect x="${a}" y="${-bh}" width="${bw}" height="3.5" fill="#d92f4c"/><rect x="${a}" y="-3.5" width="${bw}" height="3.5" fill="#b01f3a"/><rect x="${a}" y="${-bh}" width="6" height="${bh}" fill="#b01f3a"/></g>
+ <g class="slide" id="pen"><g transform="translate(${b+3} 0) rotate(24)"><path d="M0 0L${-pl*.13} ${-pl*.05}V${pl*.05}z" fill="#f3d6a0"/><path d="M0 0L${-pl*.045} ${-pl*.018}V${pl*.018}z" fill="#f0501e"/><rect x="${-pl}" y="${-pl*.05}" width="${pl*.87}" height="${pl*.05}" fill="#ff7a3c"/><rect x="${-pl}" width="${pl*.87}" height="${pl*.05}" fill="#d63f10"/><rect x="${-pl*1.05}" y="${-pl*.05}" width="${pl*.05}" height="${pl*.1}" fill="#fdfcf7"/></g></g>`;
+ pose(shown);
+}
+// Put the book, the pencil and all the marks where they belong at age k.
+function pose(k){
+ shown=k;const{y,H,W,phone,u}=S;if(!y)return;
+ const h=tall(k),v=fund(k),c=cm(v),up=k>21,Yr=up?y(phone?226:228):y(c),fs=phone?21:32,tx=x=>Number($(x).getAttribute('x'));
+ $('gl').style.transform=`translateY(${y(h)}px)`;$('book').style.transform=`translateY(${y(h)}px)`;
+ $('gr').style.transform=`translateY(${Math.min(Yr,H-fs*1.45)}px)`;$('pen').style.transform=`translateY(${Yr}px)`;$('pen').style.opacity=up?0:1;
+ const two=(id,a,b)=>{$(id).setAttribute('font-size',fs);$(id).innerHTML=`<tspan x="${tx(id)}" dy="${fs*.3}">${a}</tspan><tspan x="${tx(id)}" dy="${fs*.86}" font-size="${fs*.68}">${b}</tspan>`};
+ two('tl',h,'cm');
+ if(up)two('tr','↑ '+k,'upstairs');else{const[p,q='']=k?['₹'+(v/1e5).toFixed(1).replace('.0',''),'lakh']:['₹0',''];two('tr',p,q)}
+ // label the newest mark first, then any others with room around them
+ for(const s of['l','r']){let used=[];
+  for(const g of [...$('scene').querySelectorAll(`[data-s=${s}]`)].reverse()){const n=+g.dataset.k,on=n<=k,yy=s==='l'?y(tall(n)):y(cm(fund(n))),ok=on&&used.every(q=>Math.abs(q-yy)>(phone?13:17))&&yy<H-4;if(ok)used.push(yy);g.classList.toggle('on',on);g.classList.toggle('lab',ok)}}
+ $('sun').style.transform=`translateX(${phone?W*(-.5+k*.045):W*(-.85+k*.052)}px)`;
+}
+
+// The years worth a story. Every other birthday just gets its two marks.
+const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+const TALE={
+0:['The day she came home','Fifty centimetres, lying down.','Her parents set up the SIP in the same week, between feeds. There is nothing to mark on the right yet.',[['Monthly SIP','₹5,000']]],
+1:['First birthday','She would not stand still.','Book on her head, pencil along the book. On the other side, a whole year of saving doesn’t reach her ankle.',[['Put in so far','₹60,000'],['Her fund',big(fund(1))]]],
+4:['Fourth birthday','Still below her knees.','This is when it is easy to stop. It feels like nothing is happening on the right side of the door.',[['Put in so far','₹2.4 lakh'],['Her fund',big(fund(4))]]],
+7:['Seventh birthday','New house, old door frame.','They bought their own flat that summer. Papa unscrewed this frame from the rented one and brought it along in the tempo.',[['Home loan, 20 years at 8.5%','₹30 lakh'],['EMI','₹26,035'],['Papa’s life cover','₹1 crore']]],
+10:['Tenth birthday','Measured with a cast on.','She fell off a cycle and broke her arm. The hospital bill never touched the money on the right.',[['Hospital bill','₹1,80,000'],['Paid by health cover','₹1,80,000'],['SIP that month','Went out as usual']]],
+15:['Fifteenth birthday','Taller than Mummy.','She is almost done growing. The orange marks have started taking bigger steps than she does.',[['She grew this year','2 cm'],['Her fund grew this year',big(fund(15)-fund(14))]]],
+18:['Eighteenth birthday','The same height at last.','Both marks are level now. College starts in June, and the first fee is already on the wall.',[['Put in over 18 years','₹10.8 lakh'],['Her fund',big(fund(18))]]],
+25:['Twenty-fifth birthday','This mark is upstairs.','Suppose they never took it out and kept paying in. The mark would be 3.6 metres up, through the ceiling.',[['Put in over 25 years','₹15 lakh'],['Her fund',big(fund(25))]]]};
+const STOPS=Object.keys(TALE).map(Number);
+const ORD=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+let intro=true,said=null;
+function tell(k){
+ if(said===k)return;said=k;
+ const[w,h,p,r]=TALE[k]||[ORD(k)+' birthday',k>18?'She has stopped. It hasn’t.':`${tall(k)-tall(k-1)?`Up ${tall(k)-tall(k-1)} cm this year.`:'Same mark as last year.'}`,`${k>18?'Same height as at seventeen':tall(k)+' cm on the left'}, ${big(fund(k))} on the right.`,[['Put in so far',big(6e4*k)],['Her fund grew this year',big(fund(k)-fund(k-1))]]];
+ const e=$('words');e.innerHTML=`<p class="when">${w}</p><h2>${h}</h2><p>${p}</p><dl>${r.map(x=>row(...x)).join('')}</dl>${k===25?'<div class="go"><a class="btn" href="#yours">Start your own wall</a></div>':''}<p class="small">Example. Assumes 10% growth a year, which is not guaranteed.</p>`;
+ e.classList.remove('new');void e.offsetWidth;e.classList.add('new');
+}
+function ui(){$('age').value=age;$('age').setAttribute('aria-valuetext',`Age ${age}, ${tall(age)} centimetres, ${big(fund(age))}`);$('ageo').textContent='Age '+age;$('next').textContent=intro||age===25?'Start again':'Next birthday';if(intro)$('next').textContent='Start'}
+function set(k,talk=true){clearTimeout(timer);intro=false;age=k;pose(k);ui();if(talk)tell(k)}
+// Walk to age n one birthday at a time, so every mark in between gets drawn.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function walk(n){
+ clearTimeout(timer);intro=false;tell(n);
+ if(still||n<=age){set(n);return}
+ const step=()=>{age++;pose(age);ui();if(age<n)timer=setTimeout(step,430)};step();
+}
+$('next').onclick=()=>{if(intro||age===25)set(0);else walk(STOPS.find(s=>s>age))};
+$('words').onclick=e=>{if(e.target.closest('[data-go]')){set(0);$('next').focus({preventScroll:true})}};
+$('age').oninput=e=>set(+e.target.value);
+$('scene').addEventListener('pointerdown',e=>{if(!e.target.closest('#book'))return;$('scene').setPointerCapture(e.pointerId);$('scene').classList.add('drag')});
+$('scene').addEventListener('pointermove',e=>{if(!$('scene').classList.contains('drag'))return;
+ const c=(S.H-(e.clientY-$('scene').getBoundingClientRect().top))/S.u;let k=0;for(let i=0;i<18;i++)if(Math.abs(CM[i]-c)<Math.abs(CM[k]-c))k=i;if(c>=163)k=18;if(k!==age)set(k)});
+for(const x of['pointerup','pointercancel'])$('scene').addEventListener(x,()=>$('scene').classList.remove('drag'));
+{let r='';const p=k=>`calc(14px + (100% - 28px)*${k/25})`;for(let k=0;k<=25;k++)r+=`<i class="${k%5?'':'l'}" style="left:${p(k)}"></i>${k%5?'':`<b style="left:${p(k)}">${k}</b>`}`;$('ruler').insertAdjacentHTML('afterbegin',r)}
+const seat=new ResizeObserver(build);seat.observe($('scene'));
+build();ui();
+// On arrival the whole childhood is drawn in once, from the floor up.
+if(!still){let k=0;pose(0);const run=()=>{if(!intro)return;pose(++k);if(k<18)timer=setTimeout(run,95)};timer=setTimeout(run,350)}
+
+// Two kinds of growing
+{const g=k=>CM[k]-CM[k-1],m=k=>fund(k)-fund(k-1),M=m(18);
+ $('bars').innerHTML=Array.from({length:18},(_,i)=>{const k=i+1,e=k===1||k===18;return`<div><span style="height:${Math.max(1,g(k)/25*84)}%">${e?`<em>${g(k)} cm</em>`:''}</span><b>${k}</b><span style="height:${m(k)/M*84}%">${e?`<em>₹${(m(k)/1e5).toFixed(1)} lakh</em>`:''}</span></div>`}).join('')}
+
+// Three things: the marks, the wall, the pencil
+{const wood='<rect width="360" height="300" fill="#46258a"/>',jam='<rect x="0" width="236" height="300" fill="#fdfcf7"/><path d="M14 0V300M222 0V300" stroke="#d9d8cf" stroke-width="3"/>';
+ const ms=[270,248,220,184,138,78];
+ $('p1').innerHTML=wood+jam+ms.map((y,i)=>`<path d="${line(96,234,y,i+70)}" stroke="#f0501e" stroke-width="6" fill="none" stroke-linecap="round"/><text class="hand" x="82" y="${y+10}" text-anchor="end" font-size="${i<2?20:29}" font-weight="700" fill="#a83208">${i+13}</text>`).join('')+'<g transform="translate(238 78) rotate(-24)"><path d="M0 0l34-13v26z" fill="#f3d6a0"/><path d="M0 0l12-5v10z" fill="#f0501e"/><path d="M34-13h150v13H34z" fill="#ff7a3c"/><path d="M34 0h150v13H34z" fill="#d63f10"/></g>';
+ const screw=(x,y,r)=>`<circle cx="${x+3}" cy="${y+4}" r="17" fill="#2a155233"/><circle cx="${x}" cy="${y}" r="17" fill="#f4c657"/><path d="M${x-12} ${y}h24" stroke="#8a5c0c" stroke-width="5" transform="rotate(${r} ${x} ${y})"/>`;
+ $('p2').innerHTML='<rect width="360" height="300" fill="#a9cf97"/><path d="M0 0h360v64H0z" fill="#8fbd7e"/><path d="M112 40h248v84H214v176H112z" fill="#2a155230"/><rect x="200" y="110" width="160" height="190" fill="#46258a"/><path d="M96 24h264v88H200v188H96z" fill="#fdfcf7"/><path d="M96 24l104 88M110 300V44M186 300V126H360M110 38H360" stroke="#d9d8cf" stroke-width="3" fill="none"/>'+screw(128,92,30)+screw(168,58,-40)+screw(270,68,75)+[166,204,232,252].map((y,i)=>`<path d="${line(136,198,y,i+90)}" stroke="#4a4852" stroke-width="4" fill="none" stroke-linecap="round"/><text class="hand" x="128" y="${y+7}" text-anchor="end" font-size="19" fill="#4a4852">${7-i*2>0?7-i*2:''}</text>`).join('');
+ $('p3').innerHTML=wood+jam+[250,205,150].map((y,i)=>`<path d="${line(20,96,y,i+110)}" stroke="#4a4852" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+'<path d="M164 40C150 90 176 110 166 142" stroke="#2a1552" stroke-width="3.5" fill="none"/><circle cx="166" cy="42" r="11" fill="#2a155233"/><circle cx="164" cy="38" r="10" fill="#f4c657"/><g transform="translate(166 136) rotate(4)"><path d="M10 6h26v116l-13 30-13-30z" fill="#2a155222"/><path d="M-13 0H0v112h-13z" fill="#ff7a3c"/><path d="M0 0h13v112H0z" fill="#d63f10"/><path d="M-13 112h26L0 144z" fill="#f3d6a0"/><path d="M-5 132H5L0 144z" fill="#f0501e"/><path d="M-13 8h26M-13 14h26" stroke="#2a1552" stroke-width="3"/></g>'}
+
+// Your own wall
+const DIALS=[['now','Age today',0,17,1,2,n=>n?n+(n===1?' year':' years'):'Newborn'],['amt','I can put in each month',500,50000,500,5000,inr],['rate','Growth a year (assumed)',4,14,.5,10,n=>n+'%']];
+const val={now:2,amt:5000,rate:10,kid:''};
+$('dials').innerHTML=DIALS.map(([i,l,a,z,s,v,f])=>`<div class="f"><label for="${i}"><span>${l}</span><output id="${i}-o" for="${i}">${f(v)}</output></label><input type="range" id="${i}" min="${a}" max="${z}" step="${s}" value="${v}"></div>`).join('');
+function mine(){
+ const el=$('mine'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const at=k=>sip(val.amt,Math.max(0,k-val.now),val.rate),top=at(25),y=v=>H-26-(v/top)*(H-120),x=W*.3,w=Math.min(W*.36,190),kid=val.kid.trim(),n=kid||'Your child';
+ let m='',used=[y(at(25)),y(at(21)),y(at(18))];
+ for(let k=val.now+1;k<=25;k++){const Y=y(at(k)),b=k===18||k===21||k===25,ok=b||used.every(q=>Math.abs(q-Y)>21);if(!b&&ok)used.push(Y);
+  m+=`<path d="${line(x+w*.34,x+w-4,Y,k+200)}" stroke="#f0501e" stroke-width="${b?5:2.6}" fill="none" stroke-linecap="round"/>${ok?`<text class="hand" x="${x+w*.27}" y="${Y+6}" font-size="${b?(W<420?20:24):16}" font-weight="${b?700:400}" text-anchor="end" fill="#a83208">${k}</text>`:''}`;
+  if(b)m+=`<text class="hand" x="${x+w+14}" y="${Y+(k===18?10:8)}" font-size="${W<420?21:27}" font-weight="700" fill="#fff">${big(at(k))}</text>`}
+ el.innerHTML=`<path d="M0 0H${x}V${H}H0z" fill="#bcdcab"/><path d="M${x+w} 0h12V${H}h-12z" fill="#2a155266"/><rect x="${x}" width="${w}" height="${H}" fill="#fdfcf7"/><path d="M${x+7} 0V${H}M${x+w-7} 0V${H}" stroke="#d9d8cf" stroke-width="2"/><rect y="${H-22}" width="${x}" height="22" fill="#fdfcf7"/>
+ <text class="hand" x="${x+w/2}" y="50" text-anchor="middle" font-weight="700" fill="#2a1552" font-size="${Math.min(34,w/Math.max(5,n.length)*1.65)}">${esc(n)}</text>${m}`;
+ const v=at(18),paid=val.amt*12*(18-val.now),late=v-sip(val.amt,Math.max(0,17-val.now),val.rate);
+ $('sum').innerHTML=`<p>On ${kid?esc(kid)+'’s':'the'} 18th birthday</p><strong>${big(v)}</strong><p>You would have put in ${big(paid)}. Start one birthday later and the mark is ${big(late)} lower.</p><p class="note">Example only. Returns go up and down and are not guaranteed.</p>`;
+ $('msg').textContent=`Hi, ${kid?`${kid} is`:'my child is'} ${val.now?val.now+(val.now===1?' year':' years')+' old':'a newborn'}. I’d like to put aside ${inr(val.amt)} a month, and check our insurance and loans too. When can we meet?`;
+}
+$('dials').oninput=e=>{const t=e.target;val[t.id]=+t.value;$(t.id+'-o').textContent=DIALS.find(d=>d[0]===t.id)[6](+t.value);mine()};
+$('kid').oninput=e=>{val.kid=e.target.value;mine()};
+const frame=new ResizeObserver(mine);frame.observe($('mine'));mine();
+$('date').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('msg').textContent);b.textContent='Copied'}catch{b.textContent='Could not copy'}setTimeout(()=>b.textContent='Copy this message',2000)};
+
+// Keeps a visitor's numbers if the hosted preview reloads. Does nothing on a normal site.
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({val,age:intro?null:age}));
+hot?.ready?.(d=>{if(d?.val){Object.assign(val,d.val);$('kid').value=val.kid;for(const x of DIALS){$(x[0]).value=val[x[0]];$(x[0]+'-o').textContent=x[6](val[x[0]])}mine()}if(d?.age!=null)set(d.age)});
+}
+</script>
+</body>
+</html>
