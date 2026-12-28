@@ -127,6 +127,103 @@ footer svg{height:58px;width:auto}footer p+p{margin-top:10px}
  .three{grid-template-columns:minmax(0,1fr);gap:48px}
  #mine{height:540px}
 }
+/* ---------- small screens only: nothing below touches the laptop layout ---------- */
+.burger,.menu,.keys,#facts{display:none}
+@media(max-width:860px){
+ nav{gap:10px}
+ .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-9px;padding:0;border:0;background:none;cursor:pointer}
+ .menu[open]{display:block}
+ /* The menu is the door: five panels under a toran. */
+ .menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:14px 20px 28px;border:0;overflow:auto;background:var(--door);color:#fff}
+ .menu .mtop{display:flex;align-items:center;justify-content:space-between}
+ .menu .mtop svg{display:block}
+ .menu .mtop>svg{height:44px;width:auto}
+ .call a{padding:4px 0}
+ #tor{display:block;width:calc(100% + 40px);margin:14px -20px 10px;overflow:visible}
+ .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ .menu a{display:flex;align-items:center;min-height:min(15.5svh,126px);padding:8px 22px;font:700 min(6.4vw,30px)/1.15 var(--head);letter-spacing:-.02em;text-decoration:none;background:#4e2b97;border:5px solid;border-color:#371b72 #6440b0 #6440b0 #371b72}
+ .menu a[href="#talk"]{background:var(--orange);border-color:#c23a0e #ff7a3c #ff7a3c #c23a0e;color:#1d0d3c}
+}
+@media(max-width:720px){
+ .band{padding-block:88px}
+ h2{font-size:min(8.6vw,48px)}
+ nav .btn{display:none}
+
+ /* First screen: the camera steps close, until the frame fills the phone. */
+ .home{display:flex;flex-direction:column;min-height:0}
+ header{order:0;height:72px;padding-top:12px}
+ .words{order:1;min-height:232px;padding:12px 20px 18px;background:none;align-self:stretch}
+ .words h1{font-size:min(8.8vw,46px)}
+ .words h2{font-size:min(7.8vw,42px)}
+ .words p{max-width:none;font-size:17px;line-height:1.5}
+ .words .when{font-size:21px;margin-bottom:6px}
+ .words .go{display:none}
+ .mk:not(.on){opacity:0}
+ .stage{order:2;flex:none;height:clamp(264px,calc(100svh - 72px - 232px - 86px),500px);margin:0}
+ .floor{order:3;height:86px;border-top-width:9px;padding:0 16px}
+ .floor .in{gap:16px}
+ .floor .btn{order:2;width:82px;min-height:54px;padding:0;font-size:18px}
+ #facts:not(:empty){order:4;display:block;padding:30px 20px 40px;background:var(--paint)}
+ #facts dl{margin:0;max-width:none;border-top:0;font-size:18px}
+ #facts dl div{padding:14px 0}
+ #facts .small{margin:20px 0 0;font-size:15px}
+ #facts .btn{width:100%}
+
+ /* The chart turned on its side, so the years climb like marks on a frame. */
+ .grow .top{gap:22px}
+ .bars{display:flex;flex-direction:column-reverse;gap:9px;margin:84px 0 56px}
+ .bars div{display:grid;grid-template:17px/minmax(0,1fr) 44px minmax(0,1fr)}
+ .bars span{height:17px!important;width:var(--p);justify-self:end;align-self:center}
+ .bars span+b+span{align-self:center;justify-self:start}
+ .bars b{font-size:17px}
+ .bars em{font-size:23px;line-height:17px}
+ .bars div:first-child span em{left:0;top:calc(100% + 14px);bottom:auto}
+ .bars div:first-child span+b+span em{left:calc(100% + 10px);top:0}
+ .bars div:last-child span em{right:calc(100% + 10px);left:auto;bottom:0}
+ .bars div:last-child span+b+span em{right:0;left:auto;top:auto;bottom:calc(100% + 14px)}
+ .fact{margin-top:0;font-size:23px;line-height:1.45}
+
+ .three{grid-template-columns:repeat(3,76vw);gap:22px;margin:40px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+ .three::-webkit-scrollbar{display:none}
+ .three article{scroll-snap-align:start}
+ .three h3{font-size:27px;margin:26px 0 10px}
+ .three p+p{margin-top:16px}
+
+ /* Your wall: the frame and the slider share one screen, and the name is written on the frame. */
+ .yours .in{grid-template-columns:minmax(0,1fr);gap:0}
+ .yours .in>div:not(#x){display:contents}
+ .yours .lead{order:1;margin-top:18px}
+ #mine{order:2;grid-area:3/1;width:calc(100% + 40px);height:clamp(330px,54svh,460px);margin:36px -20px 0}
+ .yours h2{grid-area:1/1}.yours .lead{grid-area:2/1}
+ .yours .in>div>.f{grid-area:3/1;z-index:1;align-self:start;justify-self:start;width:42vw;margin:46px 0 0 calc(16vw - 20px);padding:0 14px}
+ .yours .in>div>.f label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .yours .in>div>.f input{height:46px;margin:0;padding:0;border-bottom:2px dashed #2a155280;border-radius:0;background:none;text-align:center;font-size:min(6.2vw,30px)}
+ .yours .in>div>.f input::placeholder{color:var(--ink);opacity:1}
+ .keys{grid-area:4/1;display:flex;gap:28px;margin-top:26px;border-bottom:1px solid #ffffff66}
+ .keys button{min-height:48px;margin-bottom:-1px;padding:0;border:0;border-bottom:4px solid #0000;background:none;font-weight:700;cursor:pointer}
+ .keys button[aria-pressed=true]{border-color:var(--wood);color:var(--wood)}
+ #dials{grid-area:5/1}
+ #dials .f:not(.on){display:none}
+ #dials .f label{align-items:baseline}
+ #dials output{font-size:30px}
+ .f input[type=range]{appearance:none;-webkit-appearance:none;height:52px;margin-top:6px;background:none}
+ .f input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--orange) var(--p,50%),#fdfcf7 var(--p,50%))}
+ .f input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:#fdfcf7}
+ .f input[type=range]::-moz-range-progress{height:7px;border-radius:4px;background:var(--orange)}
+ .f input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13.5px;border:4px solid #fff;border-radius:50%;background:var(--orange)}
+ .f input[type=range]::-moz-range-thumb{width:28px;height:28px;border:4px solid #fff;border-radius:50%;background:var(--orange)}
+ .sum{grid-area:6/1;margin-top:28px;padding-top:30px;border-top:0}
+ .sum strong{font-size:min(13vw,68px);margin:4px 0 14px}
+ .sum .note{margin-top:18px}
+
+ .new2 .in{gap:68px}
+ .today{margin-top:38px;font-size:24px;line-height:1.55;padding-bottom:16px}
+ .date{margin:16px 0 30px}
+ #copy{width:100%;min-height:56px}
+ .call{margin-bottom:28px}.call a{font-size:min(8.8vw,46px);line-height:1.4}
+ .at{margin-top:14px}
+ footer{padding-block:64px 60px}footer .in{gap:36px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -136,13 +233,14 @@ footer svg{height:58px;width:auto}footer p+p{margin-top:10px}
 <section class="home" id="top">
  <header><div class="in">
   <a href="#top" aria-label="Pushti Investments, home"><svg viewBox="0 0 1281 258" aria-hidden="true"><use href="#logo"/></svg></a>
-  <nav aria-label="Main"><a href="#grow">Two kinds of growing</a><a href="#keep">What we do</a><a href="#yours">Your wall</a><a class="btn" href="#talk">Talk to us</a></nav>
+  <nav aria-label="Main"><a href="#grow">Two kinds of growing</a><a href="#keep">What we do</a><a href="#yours">Your wall</a><a class="btn" href="#talk">Talk to us</a><button class="burger" id="burger" type="button" aria-label="Open menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="width:30px;height:30px"><path d="M3 10h24M3 20h24"/></svg></button></nav>
  </div></header>
  <div class="room">
   <div class="words" id="words" aria-live="polite"><h1>Every birthday, two marks on the door frame.</h1><p>On the left, how tall Tara is. On the right, what ₹5,000 a month has become since the week she was born.</p><div class="go"><button class="btn" type="button" data-go="0">Start from day one</button></div></div>
   <div class="stage"><svg id="scene" role="img" aria-label="A violet door in a white frame. Pencil marks on the left side show a child’s height at each birthday. Orange marks on the right show her savings."></svg></div>
  </div>
  <div class="floor"><div class="in"><button class="btn o" id="next" type="button">Next birthday</button><div class="ruler" id="ruler"><input type="range" id="age" min="0" max="25" step="1" value="18" aria-label="Tara’s age"></div><span class="age" id="ageo" aria-hidden="true">Age 18</span></div></div>
+ <div id="facts"></div>
 </section>
 
 <main>
@@ -164,6 +262,7 @@ footer svg{height:58px;width:auto}footer p+p{margin-top:10px}
 <section class="band yours" id="yours"><div class="in">
  <div><h2>Start your own wall.</h2><p class="lead">Put in your child’s age today. The first orange mark goes on their next birthday.</p>
   <div class="f"><label for="kid">Your child’s name</label><input type="text" id="kid" maxlength="14" autocomplete="off" placeholder="Leave empty if you like"></div>
+  <div class="keys" id="keys" role="group" aria-label="Choose what to change"></div>
   <div id="dials"></div>
   <div class="sum" id="sum" aria-live="polite"></div></div>
  <svg id="mine" role="img" aria-label="A door frame with your child’s future marks"></svg>
@@ -180,6 +279,13 @@ footer svg{height:58px;width:auto}footer p+p{margin-top:10px}
  </div>
 </div></section>
 </main>
+
+<!-- Small-screen menu -->
+<dialog class="menu" id="menu" aria-label="Menu">
+ <div class="mtop"><svg viewBox="0 0 1281 258" role="img" aria-label="Pushti Investments"><use href="#logo"/></svg><button class="burger" id="shut" type="button" aria-label="Close menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="width:30px;height:30px"><path d="M6 6l18 18M24 6L6 24"/></svg></button></div>
+ <svg id="tor" viewBox="0 0 390 40" aria-hidden="true"></svg>
+ <ul><li><a href="#grow">Two kinds of growing</a></li><li><a href="#keep">What we do</a></li><li><a href="#yours">Your wall</a></li><li><a href="#talk">Talk to us</a></li></ul>
+</dialog>
 
 <!-- BEFORE LAUNCH: add the AMFI registration (ARN) and IRDAI licence numbers to this footer. -->
 <footer><div class="in">
@@ -206,46 +312,52 @@ const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
 const line=(x1,x2,y,s)=>{const j=k=>(rnd(s+k)-.5)*3.4;return`M${x1+j(1)} ${y+j(2)}C${x1+(x2-x1)*.3} ${y+j(3)} ${x1+(x2-x1)*.7} ${y+j(4)} ${x2+j(5)} ${y+j(6)}`};
 const mark=(x1,x2,y,s,col,w,extra='',cls='mk',txt='')=>`<g class="${cls}" ${extra}><path pathLength="1" d="${line(x1,x2,y,s)}" stroke="${col}" stroke-width="${w}"/>${txt}</g>`;
 
+const near=matchMedia('(max-width:720px)'); // phones see the frame from close up
+// toran: marigold strings and mango leaves
+function toran(a,b,t,n){
+ const gap=(b-a)/n,r=gap*.21;let tor='';
+ for(let i=0;i<=n;i++){const X=a+gap*i,L=i%2?4:2;
+  for(let k=0;k<L;k++){const q=(i+k)%2;tor+=`<circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r}" fill="${q?'#ff9d1c':'#f0501e'}"/><circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r*.48}" fill="${q?'#ffc04a':'#ff7a3c'}"/>`}
+  if(i<n){const c=X+gap/2,l=gap*1.15;tor+=`<path d="M${c} ${t}q${gap*.3} ${l*.45} 0 ${l}q${-gap*.3} ${-l*.55} 0 ${-l}" fill="#2c7a46"/><path d="M${c} ${t}v${l*.86}" stroke="#7fc07f" stroke-width="1.2"/>`}}
+ return tor;
+}
 let S={},age=18,shown=18,timer=0;
 function build(){
  const el=$('scene'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
- const phone=innerWidth<=860,u=H/TOP,side=phone?66:104,wide=Math.min(W-side*2,DOOR*u*.96),j=wide*.2,x0=phone?(W-wide)/2:Math.min((W-wide)/2+26,W-side-wide),x1=x0+wide,y=c=>H-c*u;
- S={u,y,x0,x1,j,W,H,phone};
- const a=x0+j,b=x1-j,dw=(b-a)/2,dh=DOOR*u,t=y(DOOR);
+ const close=near.matches,phone=innerWidth<=860,D=close?180:DOOR,u=H/(close?195:TOP),side=close?0:phone?66:104,wide=Math.min(W-side*2,D*u*(close?1.16:.96)),j=wide*.2,x0=phone?(W-wide)/2:Math.min((W-wide)/2+26,W-side-wide),x1=x0+wide,y=c=>H-c*u;
+ S={u,y,x0,x1,j,W,H,phone,close};
+ const a=x0+j,b=x1-j,dw=(b-a)/2,dh=D*u,t=y(D);
  const leaf=x=>`<rect x="${x}" y="${t}" width="${dw}" height="${dh}" fill="#46258a"/>`+[[.05,.27],[.35,.3],[.69,.26]].map(([p,h])=>{
   const X=x+dw*.17,Y=t+dh*p,w=dw*.66,hh=dh*h,e=Math.max(3,dw*.05);
   return`<rect x="${X}" y="${Y}" width="${w}" height="${hh}" fill="#371b72"/><path d="M${X+w} ${Y}v${hh}h${-w}l${e} ${-e}h${w-2*e}v${2*e-hh}z" fill="#6440b0"/><rect x="${X+e}" y="${Y+e}" width="${w-2*e}" height="${hh-2*e}" fill="#4e2b97"/>`}).join('');
  const jamb=x=>`<rect x="${x}" y="${t}" width="${j}" height="${dh}" fill="#fdfcf7"/><path d="M${x+3.5} ${t}V${H}M${x+j-3.5} ${t}V${H}" stroke="#d9d8cf" stroke-width="1.5"/>`;
- // toran: marigold strings and mango leaves
- const n=phone?9:13,gap=(b-a)/n,r=gap*.21;let tor='';
- for(let i=0;i<=n;i++){const X=a+gap*i,L=i%2?4:2;
-  for(let k=0;k<L;k++){const q=(i+k)%2;tor+=`<circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r}" fill="${q?'#ff9d1c':'#f0501e'}"/><circle cx="${X}" cy="${t+r+k*r*1.75}" r="${r*.48}" fill="${q?'#ffc04a':'#ff7a3c'}"/>`}
-  if(i<n){const c=X+gap/2,l=gap*1.15;tor+=`<path d="M${c} ${t}q${gap*.3} ${l*.45} 0 ${l}q${-gap*.3} ${-l*.55} 0 ${-l}" fill="#2c7a46"/><path d="M${c} ${t}v${l*.86}" stroke="#7fc07f" stroke-width="1.2"/>`}}
+ const tor=toran(a,b,t,close?14:phone?9:13);
  let m='';
  for(let k=0;k<=25;k++){
-  const fs=phone?12:15;
+  const fs=close?Math.min(16,j*.22):phone?12:15;
   if(k<=18){const Y=y(tall(k));m+=mark(x0+j*.36,a-2,Y,k,'#4a4852',phone?1.6:2.2,`data-k="${k}" data-s="l"`,'mk',`<text class="hand" x="${x0+j*.3}" y="${Y+fs*.35}" font-size="${fs}" text-anchor="end" fill="#4a4852">${k}</text>`)}
-  if(k&&k<22){const Y=y(cm(fund(k)));m+=mark(b+2,x1-j*.36,Y,k+40,'#f0501e',phone?2:3,`data-k="${k}" data-s="r"`,'mk',`<text class="hand" x="${x1-j*.3}" y="${Y+fs*.35}" font-size="${fs}" fill="#a83208">${k}</text>`)}
+  if(k&&k<(close?19:22)){ // from close up, later marks are above the picture
+   const Y=y(cm(fund(k)));m+=mark(b+2,x1-j*.36,Y,k+40,'#f0501e',phone?2:3,`data-k="${k}" data-s="r"`,'mk',`<text class="hand" x="${x1-j*.3}" y="${Y+fs*.35}" font-size="${fs}" fill="#a83208">${k}</text>`)}
  }
  const bw=(b-a)*.44,bh=Math.max(13,7*u),pl=(b-a)*.38;
- el.innerHTML=`<path d="M${x1} ${y(DOOR+15)}l${wide*.09} ${15*u}V${H}H${x1}z" fill="#2a155222"/>
- <rect x="${x0-6}" y="${y(DOOR+15)}" width="${wide+12}" height="${15*u}" fill="#fdfcf7"/><path d="M${x0-6} ${t}h${wide+12}M${x0-6} ${y(DOOR+11)}h${wide+12}" stroke="#d9d8cf" stroke-width="1.5"/>
+ el.innerHTML=`<path d="M${x1} ${y(D+15)}l${wide*.09} ${15*u}V${H}H${x1}z" fill="#2a155222"/>
+ <rect x="${x0-6}" y="${y(D+15)}" width="${wide+12}" height="${15*u}" fill="#fdfcf7"/><path d="M${x0-6} ${t}h${wide+12}M${x0-6} ${y(D+11)}h${wide+12}" stroke="#d9d8cf" stroke-width="1.5"/>
  ${leaf(a)}${leaf(a+dw)}<path d="M${a+dw} ${t}V${H}" stroke="#251050" stroke-width="3"/><path d="M${a} ${t}h${b-a}v${5*u}H${a}zM${a} ${t}h${2.5*u}V${H}H${a}z" fill="#2a155266"/>
  ${[-1,1].map(q=>`<circle cx="${a+dw+q*dw*.09}" cy="${y(98)}" r="${3.4*u}" fill="none" stroke="#f4c657" stroke-width="${1.2*u}"/><circle cx="${a+dw+q*dw*.09}" cy="${y(101.4)}" r="${1.5*u}" fill="#ffe08a"/>`).join('')}
  ${jamb(x0)}${jamb(b)}${tor}
  <g id="sun" fill="#fffbe0" opacity=".27"><g transform="translate(0 ${-H*.16}) scale(${H/400})"><path d="M0 0h70l60 150h-70zM82 0h70l60 150h-70zM65 162h70l60 150h-70zM147 162h70l60 150h-70zM130 324h70l60 150h-70zM212 324h70l60 150h-70z"/></g></g>${m}
- <g class="slide" id="gl"><text class="hand" x="${x0-14}" text-anchor="end" font-weight="700" fill="#2a1552" id="tl"></text></g>
- <g class="slide" id="gr"><text class="hand" x="${x1+14}" font-weight="700" fill="#a83208" id="tr"></text></g>
+ <g class="slide" id="gl"><text class="hand" x="${close?a+12:x0-14}" text-anchor="${close?'start':'end'}" font-weight="700" fill="${close?'#fff':'#2a1552'}" id="tl"></text></g>
+ <g class="slide" id="gr"><text class="hand" x="${close?b-12:x1+14}" ${close?'text-anchor="end"':''} font-weight="700" fill="${close?'#f4c657':'#a83208'}" id="tr"></text></g>
  <g class="slide" id="book"><rect x="${a-j*.5}" y="${-bh-14}" width="${bw+j*.5}" height="${bh+28}" fill="transparent"/><rect x="${a}" y="${-bh+3}" width="${bw-4}" height="${bh-6}" fill="#fff6dc"/><path d="M${a} ${-bh/2}h${bw-5}M${a} ${-bh*.33}h${bw-5}M${a} ${-bh*.67}h${bw-5}" stroke="#d8c79a"/><rect x="${a}" y="${-bh}" width="${bw}" height="3.5" fill="#d92f4c"/><rect x="${a}" y="-3.5" width="${bw}" height="3.5" fill="#b01f3a"/><rect x="${a}" y="${-bh}" width="6" height="${bh}" fill="#b01f3a"/></g>
  <g class="slide" id="pen"><g transform="translate(${b+3} 0) rotate(24)"><path d="M0 0L${-pl*.13} ${-pl*.05}V${pl*.05}z" fill="#f3d6a0"/><path d="M0 0L${-pl*.045} ${-pl*.018}V${pl*.018}z" fill="#f0501e"/><rect x="${-pl}" y="${-pl*.05}" width="${pl*.87}" height="${pl*.05}" fill="#ff7a3c"/><rect x="${-pl}" width="${pl*.87}" height="${pl*.05}" fill="#d63f10"/><rect x="${-pl*1.05}" y="${-pl*.05}" width="${pl*.05}" height="${pl*.1}" fill="#fdfcf7"/></g></g>`;
  pose(shown);
 }
 // Put the book, the pencil and all the marks where they belong at age k.
 function pose(k){
- shown=k;const{y,H,W,phone,u}=S;if(!y)return;
- const h=tall(k),v=fund(k),c=cm(v),up=k>21,Yr=up?y(phone?226:228):y(c),fs=phone?21:32,tx=x=>Number($(x).getAttribute('x'));
- $('gl').style.transform=`translateY(${y(h)}px)`;$('book').style.transform=`translateY(${y(h)}px)`;
- $('gr').style.transform=`translateY(${Math.min(Yr,H-fs*1.45)}px)`;$('pen').style.transform=`translateY(${Yr}px)`;$('pen').style.opacity=up?0:1;
+ shown=k;const{y,H,W,phone,close,u}=S;if(!y)return;
+ const h=tall(k),v=fund(k),c=cm(v),up=k>(S.close?18:21),Yr=up?y(close?165:phone?226:228):y(c),fs=close?Math.min(38,W*.082):phone?21:32,tx=x=>Number($(x).getAttribute('x'));
+ $('gl').style.transform=`translateY(${y(h)+(close?fs*1.05:0)}px)`;$('book').style.transform=`translateY(${y(h)}px)`;
+ $('gr').style.transform=`translateY(${close?Yr+fs*2.4<H?Yr+fs*1.05:Yr-fs*2.35:Math.min(Yr,H-fs*1.45)}px)`;$('pen').style.transform=`translateY(${Yr}px)`;$('pen').style.opacity=up?0:1;
  const two=(id,a,b)=>{$(id).setAttribute('font-size',fs);$(id).innerHTML=`<tspan x="${tx(id)}" dy="${fs*.3}">${a}</tspan><tspan x="${tx(id)}" dy="${fs*.86}" font-size="${fs*.68}">${b}</tspan>`};
  two('tl',h,'cm');
  if(up)two('tr','↑ '+k,'upstairs');else{const[p,q='']=k?['₹'+(v/1e5).toFixed(1).replace('.0',''),'lakh']:['₹0',''];two('tr',p,q)}
@@ -272,10 +384,12 @@ let intro=true,said=null;
 function tell(k){
  if(said===k)return;said=k;
  const[w,h,p,r]=TALE[k]||[ORD(k)+' birthday',k>18?'She has stopped. It hasn’t.':`${tall(k)-tall(k-1)?`Up ${tall(k)-tall(k-1)} cm this year.`:'Same mark as last year.'}`,`${k>18?'Same height as at seventeen':tall(k)+' cm on the left'}, ${big(fund(k))} on the right.`,[['Put in so far',big(6e4*k)],['Her fund grew this year',big(fund(k)-fund(k-1))]]];
- const e=$('words');e.innerHTML=`<p class="when">${w}</p><h2>${h}</h2><p>${p}</p><dl>${r.map(x=>row(...x)).join('')}</dl>${k===25?'<div class="go"><a class="btn" href="#yours">Start your own wall</a></div>':''}<p class="small">Example. Assumes 10% growth a year, which is not guaranteed.</p>`;
+ const e=$('words'),rest=`<dl>${r.map(x=>row(...x)).join('')}</dl>${k===25?'<div class="go"><a class="btn" href="#yours">Start your own wall</a></div>':''}<p class="small">Example. Assumes 10% growth a year, which is not guaranteed.</p>`;
+ // On a phone the figures sit under the ruler, so the door stays on screen.
+ e.innerHTML=`<p class="when">${w}</p><h2>${h}</h2><p>${p}</p>`+(near.matches?'':rest);$('facts').innerHTML=near.matches?rest:'';
  e.classList.remove('new');void e.offsetWidth;e.classList.add('new');
 }
-function ui(){$('age').value=age;$('age').setAttribute('aria-valuetext',`Age ${age}, ${tall(age)} centimetres, ${big(fund(age))}`);$('ageo').textContent='Age '+age;$('next').textContent=intro||age===25?'Start again':'Next birthday';if(intro)$('next').textContent='Start'}
+function ui(){$('age').value=age;$('age').setAttribute('aria-valuetext',`Age ${age}, ${tall(age)} centimetres, ${big(fund(age))}`);$('ageo').textContent='Age '+age;$('next').textContent=near.matches?age===25?'Again':'Next':intro||age===25?'Start again':'Next birthday';if(intro)$('next').textContent='Start'}
 function set(k,talk=true){clearTimeout(timer);intro=false;age=k;pose(k);ui();if(talk)tell(k)}
 // Walk to age n one birthday at a time, so every mark in between gets drawn.
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -292,6 +406,7 @@ $('scene').addEventListener('pointermove',e=>{if(!$('scene').classList.contains(
  const c=(S.H-(e.clientY-$('scene').getBoundingClientRect().top))/S.u;let k=0;for(let i=0;i<18;i++)if(Math.abs(CM[i]-c)<Math.abs(CM[k]-c))k=i;if(c>=163)k=18;if(k!==age)set(k)});
 for(const x of['pointerup','pointercancel'])$('scene').addEventListener(x,()=>$('scene').classList.remove('drag'));
 {let r='';const p=k=>`calc(14px + (100% - 28px)*${k/25})`;for(let k=0;k<=25;k++)r+=`<i class="${k%5?'':'l'}" style="left:${p(k)}"></i>${k%5?'':`<b style="left:${p(k)}">${k}</b>`}`;$('ruler').insertAdjacentHTML('afterbegin',r)}
+near.addEventListener('change',()=>{ui();if(!intro){said=null;tell(age)}});
 const seat=new ResizeObserver(build);seat.observe($('scene'));
 build();ui();
 // On arrival the whole childhood is drawn in once, from the floor up.
@@ -299,7 +414,7 @@ if(!still){let k=0;pose(0);const run=()=>{if(!intro)return;pose(++k);if(k<18)tim
 
 // Two kinds of growing
 {const g=k=>CM[k]-CM[k-1],m=k=>fund(k)-fund(k-1),M=m(18);
- $('bars').innerHTML=Array.from({length:18},(_,i)=>{const k=i+1,e=k===1||k===18;return`<div><span style="height:${Math.max(1,g(k)/25*84)}%">${e?`<em>${g(k)} cm</em>`:''}</span><b>${k}</b><span style="height:${m(k)/M*84}%">${e?`<em>₹${(m(k)/1e5).toFixed(1)} lakh</em>`:''}</span></div>`}).join('')}
+ $('bars').innerHTML=Array.from({length:18},(_,i)=>{const k=i+1,e=k===1||k===18;return`<div><span style="height:${Math.max(1,g(k)/25*84)}%;--p:${Math.max(1,g(k)/25*96)}%">${e?`<em>${g(k)} cm</em>`:''}</span><b>${k}</b><span style="height:${m(k)/M*84}%;--p:${m(k)/M*96}%">${e?`<em>₹${(m(k)/1e5).toFixed(1)} lakh</em>`:''}</span></div>`}).join('')}
 
 // Three things: the marks, the wall, the pencil
 {const wood='<rect width="360" height="300" fill="#46258a"/>',jam='<rect x="0" width="236" height="300" fill="#fdfcf7"/><path d="M14 0V300M222 0V300" stroke="#d9d8cf" stroke-width="3"/>';
@@ -310,18 +425,25 @@ if(!still){let k=0;pose(0);const run=()=>{if(!intro)return;pose(++k);if(k<18)tim
  $('p3').innerHTML=wood+jam+[250,205,150].map((y,i)=>`<path d="${line(20,96,y,i+110)}" stroke="#4a4852" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+'<path d="M164 40C150 90 176 110 166 142" stroke="#2a1552" stroke-width="3.5" fill="none"/><circle cx="166" cy="42" r="11" fill="#2a155233"/><circle cx="164" cy="38" r="10" fill="#f4c657"/><g transform="translate(166 136) rotate(4)"><path d="M10 6h26v116l-13 30-13-30z" fill="#2a155222"/><path d="M-13 0H0v112h-13z" fill="#ff7a3c"/><path d="M0 0h13v112H0z" fill="#d63f10"/><path d="M-13 112h26L0 144z" fill="#f3d6a0"/><path d="M-5 132H5L0 144z" fill="#f0501e"/><path d="M-13 8h26M-13 14h26" stroke="#2a1552" stroke-width="3"/></g>'}
 
 // Your own wall
+// Phone only: one slider at a time, chosen by three short names.
+const KEYS=['Age','Monthly','Growth'];
 const DIALS=[['now','Age today',0,17,1,2,n=>n?n+(n===1?' year':' years'):'Newborn'],['amt','I can put in each month',500,50000,500,5000,inr],['rate','Growth a year (assumed)',4,14,.5,10,n=>n+'%']];
 const val={now:2,amt:5000,rate:10,kid:''};
 $('dials').innerHTML=DIALS.map(([i,l,a,z,s,v,f])=>`<div class="f"><label for="${i}"><span>${l}</span><output id="${i}-o" for="${i}">${f(v)}</output></label><input type="range" id="${i}" min="${a}" max="${z}" step="${s}" value="${v}"></div>`).join('');
+$('keys').innerHTML=KEYS.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
+const press=i=>{[...$('dials').children].forEach((d,k)=>d.classList.toggle('on',k===i));[...$('keys').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+$('keys').onclick=e=>{if(e.target.dataset.i)press(+e.target.dataset.i)};press(0);
+const fill=()=>{for(const[i,,a,z]of DIALS)$(i).style.setProperty('--p',(val[i]-a)/(z-a)*100+'%')};
 function mine(){
+ fill();
  const el=$('mine'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
- const at=k=>sip(val.amt,Math.max(0,k-val.now),val.rate),top=at(25),y=v=>H-26-(v/top)*(H-120),x=W*.3,w=Math.min(W*.36,190),kid=val.kid.trim(),n=kid||'Your child';
+ const at=k=>sip(val.amt,Math.max(0,k-val.now),val.rate),top=at(25),y=v=>H-26-(v/top)*(H-120),close=near.matches,x=W*(close?.16:.3),w=close?W*.42:Math.min(W*.36,190),kid=val.kid.trim(),n=kid||'Your child';
  let m='',used=[y(at(25)),y(at(21)),y(at(18))];
  for(let k=val.now+1;k<=25;k++){const Y=y(at(k)),b=k===18||k===21||k===25,ok=b||used.every(q=>Math.abs(q-Y)>21);if(!b&&ok)used.push(Y);
-  m+=`<path d="${line(x+w*.34,x+w-4,Y,k+200)}" stroke="#f0501e" stroke-width="${b?5:2.6}" fill="none" stroke-linecap="round"/>${ok?`<text class="hand" x="${x+w*.27}" y="${Y+6}" font-size="${b?(W<420?20:24):16}" font-weight="${b?700:400}" text-anchor="end" fill="#a83208">${k}</text>`:''}`;
-  if(b)m+=`<text class="hand" x="${x+w+14}" y="${Y+(k===18?10:8)}" font-size="${W<420?21:27}" font-weight="700" fill="#fff">${big(at(k))}</text>`}
+  m+=`<path d="${line(x+w*.34,x+w-4,Y,k+200)}" stroke="#f0501e" stroke-width="${b?5:2.6}" fill="none" stroke-linecap="round"/>${ok?`<text class="hand" x="${x+w*.27}" y="${Y+6}" font-size="${b?(W<420&&!close?20:24):16}" font-weight="${b?700:400}" text-anchor="end" fill="#a83208">${k}</text>`:''}`;
+  if(b)m+=`<text class="hand" x="${x+w+14}" y="${Y+(k===18?10:8)}" font-size="${close?Math.min(30,W*.066):W<420?21:27}" font-weight="700" fill="#fff">${big(at(k))}</text>`}
  el.innerHTML=`<path d="M0 0H${x}V${H}H0z" fill="#bcdcab"/><path d="M${x+w} 0h12V${H}h-12z" fill="#2a155266"/><rect x="${x}" width="${w}" height="${H}" fill="#fdfcf7"/><path d="M${x+7} 0V${H}M${x+w-7} 0V${H}" stroke="#d9d8cf" stroke-width="2"/><rect y="${H-22}" width="${x}" height="22" fill="#fdfcf7"/>
- <text class="hand" x="${x+w/2}" y="50" text-anchor="middle" font-weight="700" fill="#2a1552" font-size="${Math.min(34,w/Math.max(5,n.length)*1.65)}">${esc(n)}</text>${m}`;
+ <text class="hand" x="${x+w/2}" y="50" text-anchor="middle" font-weight="700" fill="#2a1552" font-size="${Math.min(34,w/Math.max(5,n.length)*1.65)}">${close?'':esc(n)}</text>${m}`;
  const v=at(18),paid=val.amt*12*(18-val.now),late=v-sip(val.amt,Math.max(0,17-val.now),val.rate);
  $('sum').innerHTML=`<p>On ${kid?esc(kid)+'’s':'the'} 18th birthday</p><strong>${big(v)}</strong><p>You would have put in ${big(paid)}. Start one birthday later and the mark is ${big(late)} lower.</p><p class="note">Example only. Returns go up and down and are not guaranteed.</p>`;
  $('msg').textContent=`Hi, ${kid?`${kid} is`:'my child is'} ${val.now?val.now+(val.now===1?' year':' years')+' old':'a newborn'}. I’d like to put aside ${inr(val.amt)} a month, and check our insurance and loans too. When can we meet?`;
@@ -329,8 +451,20 @@ function mine(){
 $('dials').oninput=e=>{const t=e.target;val[t.id]=+t.value;$(t.id+'-o').textContent=DIALS.find(d=>d[0]===t.id)[6](+t.value);mine()};
 $('kid').oninput=e=>{val.kid=e.target.value;mine()};
 const frame=new ResizeObserver(mine);frame.observe($('mine'));mine();
+near.addEventListener('change',mine);
+$('kid').placeholder=near.matches?'Your child':$('kid').placeholder;
 $('date').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('msg').textContent);b.textContent='Copied'}catch{b.textContent='Could not copy'}setTimeout(()=>b.textContent='Copy this message',2000)};
+// Phones open their own share sheet (WhatsApp and the rest). Laptops copy, as before.
+const canSend=()=>near.matches&&!!navigator.share;
+const label=()=>$('copy').textContent=canSend()?'Send this message':'Copy this message';
+label();near.addEventListener('change',label);
+$('copy').onclick=async e=>{const b=e.currentTarget;if(canSend()){try{await navigator.share({text:$('msg').textContent})}catch{}return}try{await navigator.clipboard.writeText($('msg').textContent);b.textContent='Copied'}catch{b.textContent='Could not copy'}setTimeout(label,2000)};
+
+// Small-screen menu
+const menu=$('menu');$('tor').innerHTML=toran(0,390,0,15);
+$('burger').onclick=()=>menu.showModal();
+$('shut').onclick=()=>menu.close();
+menu.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();menu.close();document.querySelector(a.hash).scrollIntoView()};
 
 // Keeps a visitor's numbers if the hosted preview reloads. Does nothing on a normal site.
 const hot=window.claude?.hot;
